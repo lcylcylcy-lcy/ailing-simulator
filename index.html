@@ -69,6 +69,8 @@
   #defTag{display:inline-block;background:#1c1e24;color:#fff;font-weight:700;font-size:12px;padding:2px 12px;border-radius:999px;letter-spacing:2px;margin-bottom:4px}
   #crime{font-size:clamp(17px,4vw,22px);font-weight:900;line-height:1.28}
   #plea{margin-top:2px;font-size:clamp(12.5px,3.2vw,14.5px);font-weight:500;color:#6a6e78}
+  #evidence{margin-top:5px;font-size:clamp(11.5px,3vw,13px);font-weight:700;color:#8a5a12;
+    background:rgba(255,183,3,.16);border-radius:9px;padding:3px 9px;display:none;line-height:1.45}
   body.walk #caseCard{display:none}
   /* 左下搖桿 */
   #stick{left:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;pointer-events:auto;
@@ -89,6 +91,29 @@
     backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   #throwBtn:active{transform:scale(.93)}
   body.walk #throwBtn{display:block}
+  /* 葉綠體光合盾＋紙團反擊：坐著判決、離席走動都能用 */
+  #shieldBtn,#counterBtn{position:fixed;z-index:26;width:64px;height:64px;border-radius:50%;
+    pointer-events:auto;cursor:pointer;display:none;color:#fff;font-family:inherit;
+    border:1px solid rgba(255,255,255,.34);background:rgba(18,20,26,.58);
+    box-shadow:0 8px 22px rgba(0,0,0,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    font-weight:900;letter-spacing:1px;line-height:1.05}
+  #shieldBtn{right:138px;bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #counterBtn{right:138px;bottom:calc(240px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(179,39,30,.72);font-size:15px}
+  body.playing #shieldBtn{display:block}
+  body:not(.walk) #shieldBtn{right:12px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body:not(.walk) #counterBtn{right:12px;bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #shieldBtn svg{display:block;margin:7px auto 0;width:30px;height:28px}
+  #shieldBtn .tx{font-size:12px;margin-top:1px}
+  #shieldBtn .en{position:absolute;inset:3px;border-radius:50%;pointer-events:none;
+    background:conic-gradient(rgba(87,217,119,.15) calc(var(--en,1)*1turn),transparent 0)}
+  #shieldBtn.on{background:rgba(30,122,60,.82);border-color:#b6f09a;transform:scale(.96);
+    box-shadow:0 0 0 3px rgba(87,217,119,.45),0 10px 26px rgba(0,0,0,.4)}
+  #shieldBtn.low{opacity:.55}
+  #counterBtn.ready{display:block;animation:counterPulse .42s ease-in-out infinite alternate}
+  #counterBtn.wait{display:block;opacity:.62}
+  @keyframes counterPulse{from{transform:scale(1)}to{transform:scale(1.1);background:rgba(224,58,48,.92)}}
+  @media (prefers-reduced-motion:reduce){#counterBtn.ready{animation:none}}
   /* 判決模式：攻擊／換武器隱藏讓圓盤完整露出；搖桿常駐，動搖桿就離席 */
   body:not(.walk) #hammerBtn,body:not(.walk) #weaponBtn,body:not(.walk) #throwBtn{display:none}
   /* 判決時搖桿縮小靠角，不遮桌上最左邊的無罪圓盤（推它仍可離席） */
@@ -115,7 +140,7 @@
     border:1px solid transparent;font-family:inherit;cursor:pointer;padding:2px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
   .wcell svg{width:30px;height:24px;display:block}
-  .wcell span{font-size:11px;font-weight:900;letter-spacing:1px}
+  .wcell span{font-size:10.5px;font-weight:900;letter-spacing:0;white-space:nowrap}
   .wcell.on{background:#ffb703;color:#1c1e24;border-color:#fff}
   .wcell:active{transform:scale(.94)}
   /* 周川勝物品格：未取得時灰掉，取得後金框，選用中同武器高亮 */
@@ -228,6 +253,7 @@
     #casePaper{padding:9px 14px 8px;border-radius:16px}
     #crime{font-size:18px}
     #plea{font-size:13px}
+    #evidence{font-size:11.5px}
     body:not(.walk) #stick{width:80px;height:80px;left:9px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     body:not(.walk) #knob{width:42px;height:42px}
     #stagePill{top:calc(50px + env(safe-area-inset-top));font-size:13px;padding:5px 13px}
@@ -238,6 +264,11 @@
     #hammerBtn{right:12px;width:102px;height:102px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #hammerBtn svg{width:45px;height:38px;margin-top:12px}
     #throwBtn{right:126px;width:58px;height:58px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #shieldBtn{right:126px;width:60px;height:60px;bottom:calc(154px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #counterBtn{right:126px;width:60px;height:60px;bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body:not(.walk) #shieldBtn{right:10px;bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #interactBtn{left:42%;padding:11px 18px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body:not(.walk) #counterBtn{right:10px;bottom:calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #weaponBtn{right:126px;width:58px;height:58px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .card{padding:24px 22px 20px}
     .card h1{font-size:32px}
@@ -337,6 +368,7 @@
     <span id="defTag"><span id="defName">？？？</span></span>
     <div id="crime">準備中…</div>
     <div id="plea"></div>
+    <div id="evidence"></div>
   </div>
 </div>
 
@@ -351,11 +383,13 @@
 <div class="hud" id="stick"><div id="knob"></div></div>
 
 <button class="hud" id="throwBtn">粉筆</button>
-<button class="hud" id="weaponBtn" aria-label="切換武器"><span class="swap">⇄</span><span class="wn" id="weaponBtnName">課本</span></button>
+<button id="shieldBtn" aria-label="按住開葉綠體光合盾"><span class="en"></span><svg viewBox="0 0 40 36" fill="none" aria-hidden="true"><path d="M20 3 C29 8 34 14 34 22 C34 29 28 33 20 33 C12 33 6 29 6 22 C6 14 11 8 20 3 Z" fill="rgba(87,217,119,.28)" stroke="#b6f09a" stroke-width="2.4"/><path d="M20 8 L20 29 M20 15 C16 13 13 10 12 7 M20 15 C24 13 27 10 28 7 M20 22 C16 20 13 18 11 15 M20 22 C24 20 27 18 29 15" stroke="#dff7d2" stroke-width="1.8" stroke-linecap="round"/></svg><div class="tx">開盾</div></button>
+<button id="counterBtn" aria-label="反擊紙團">反擊</button>
+<button class="hud" id="weaponBtn" aria-label="切換武器"><span class="swap">⇄</span><span class="wn" id="weaponBtnName">生物課本</span></button>
 <button class="hud" id="hammerBtn" aria-label="攻擊">
   <span class="cd" id="hammerCd"></span>
   <span id="weaponIcon"></span>
-  <div class="tx" id="weaponName">課本</div>
+  <div class="tx" id="weaponName">生物課本</div>
 </button>
 
 <div id="weaponGrid" aria-label="選擇武器"></div>
@@ -370,13 +404,14 @@
 <div class="overlay" id="startOv">
   <div class="card">
     <h1>艾陵模擬器</h1>
-    <div class="sub">218 班導 · 艾陵</div>
+    <div class="sub">218 班導 · 生物老師艾陵</div>
     <ul>
-      <li>判決、巡堂——你是 218 班導艾陵</li>
+      <li>判決、巡堂、上生物課——你是 218 班導兼生物老師艾陵</li>
+      <li>走近黑板真的寫板書、畫細胞圖、敲黑板管秩序；學生丟紙團時按住「開盾」擋下，抓準時機「反擊」打回去</li>
       <li>動搖桿就離席，自由探索校園；同學胸前別著名牌，看名牌認人</li>
       <li>打太兇全班暴動；全班打完往走廊外推進，主任、老師們、校長依序等你</li>
     </ul>
-    <div class="startTags"><span>判決</span><span>搖桿離席</span><span>全班暴動</span><span>走廊推進</span><span>校長決戰</span></div>
+    <div class="startTags"><span>判決</span><span>生物黑板</span><span>光合盾</span><span>紙團反擊</span><span>搖桿離席</span><span>校長決戰</span></div>
     <button class="go" id="startBtn" disabled>載入中…</button>
     <button class="go alt" id="sandboxBtn" disabled>自由探索</button>
     <div class="startRow">
@@ -389,12 +424,16 @@
 <div class="overlay" id="helpOv">
   <div class="card">
     <h1 style="font-size:28px">玩法</h1>
-    <div class="sub">218 班導 · 艾陵</div>
+    <div class="sub">218 班導 · 生物老師艾陵</div>
     <ul>
-      <li>班導日常：收作業、巡堂、安撫、班會選擇</li>
+      <li>班導兼生物老師日常：收作業、巡堂、安撫、班會選擇，還有找失物、大掃除、關窗、監考抓作弊、陪同學去保健室</li>
+      <li>黑板真的能互動：離席走近黑板按「黑板」，可以逐筆寫生物板書、畫細胞／DNA／光合作用圖、敲黑板管秩序、擦黑板、隨堂提問；學生會看黑板、安靜、抄筆記，信任與不滿都會變</li>
+      <li>學生丟紙團前會先舉手預警：按住「開盾」張開葉綠體光合盾（要面向紙團，能量會消耗），紙團會真的撞盾彈開；紙團飛近時按「反擊」（離席時攻擊鍵也可以）把紙團打回去，命中丟的人。鍵盤：按住 F 開盾、R 反擊</li>
+      <li>教室細節都能碰：窗戶開關、窗台植物澆水、實驗桌顯微鏡／標本瓶／試管、講桌批改生物作業，都有動畫與全班反應</li>
+      <li>判決先看證據：證據不足別亂判；累犯會加重。判太輕可能引發連鎖事件（學著作弊、吵架升級、手機又響），判得準全班服氣</li>
       <li>圓盤：無罪／警告／小過／大過／退學</li>
       <li>離席不用按按鈕：動左下搖桿就站起來走，拖曳轉視角、點畫面攻擊（自動鎖敵）</li>
-      <li>⇄ 點開選武器（10 把學校用品＋4 把老師獎勵武器，每把打法與特效顏色都不同；獎勵武器打贏老師才解鎖）：課本均衡砸、掃把大範圍橫掃、三角板快攻暴擊、粉筆盒粉塵緩速、直尺直線穿刺、圓規 360° 旋轉、籃球彈跳連鎖、拖把拉近緩速、教鞭長鞭暈眩、字典超重範圍砸。粉筆按鈕遠攻</li>
+      <li>⇄ 點開選武器（11 把學校用品＋4 把老師獎勵武器，每把打法與特效顏色都不同；獎勵武器打贏老師才解鎖）：課本均衡砸、掃把大範圍橫掃、三角板快攻暴擊、粉筆盒粉塵緩速、直尺直線穿刺、圓規 360° 旋轉、籃球彈跳連鎖、拖把拉近緩速、教鞭長鞭暈眩、字典超重範圍砸、標本瓶生物濺射緩速。粉筆按鈕遠攻</li>
       <li>周川勝被打倒後靠近他撿起來，他會放進物品欄（⇄ 武器格裡多一格周川勝，可隨時選用）；選用後按攻擊把他丟出去，飛行中他做 67 手，落地或撞到人就 67 爆炸——範圍傷害＋擊飛，爆完還能再撿</li>
       <li>肅靜壓不滿。暴動時把全班全部打倒，才往走廊外面推進</li>
       <li>走廊外側教導主任先擋路：衝撞、吹哨、丟板擦、抓人——躲開衝撞讓他撞牆，暈的時候打他兩倍痛</li>
@@ -416,14 +455,14 @@
 <div class="overlay" id="setOv">
   <div class="card">
     <h1 style="font-size:26px">設定</h1>
-    <div class="sub">218 班導 · 艾陵</div>
+    <div class="sub">218 班導 · 生物老師艾陵</div>
     <div id="setBody"></div>
     <button class="go" id="setClose">繼續</button>
   </div>
 </div>
 <div class="overlay" id="report">
   <div class="card">
-    <div class="sub" style="margin-bottom:2px">218 班導艾陵 · 今日成績單</div>
+    <div class="sub" style="margin-bottom:2px">218 班導 · 生物老師艾陵 · 今日成績單</div>
     <div id="repTitle">模範班導</div>
     <div class="repGrid">
       <div><div class="v" id="rJudged">0</div><div class="k">判決</div></div>
@@ -500,6 +539,8 @@ function sWeapon(id,crit){ /* 每種學校用品打擊聲不同 */
   else if(id==='eraser'){noise(.14,crit?.6:.42,1900);tone(340,.14,'square',.16,120);}
   else if(id==='rope'){noise(.2,crit?.5:.36,4200);tone(1500,.12,'square',.07,700);}
   else if(id==='cross'){tone(880,.3,'triangle',.16,1320);tone(1320,.36,'triangle',.1,1760);noise(.18,.22,3000);}
+  else if(id==='specimen'){tone(crit?2100:1750,.16,'square',.09,900);noise(.12,.3,4200);
+    for(var bi=0;bi<4;bi++)(function(bi){setTimeout(function(){tone(rnd(700,1200),.09,'sine',.06,rnd(1100,1700));},bi*45);})(bi);}
   else if(id==='stamp'){noise(.26,crit?.85:.66,360);tone(58,.42,'sine',.75,30);setTimeout(function(){tone(520,.18,'triangle',.1);},70);}
 }
 function sThrow(){ noise(.18,.12,3000); }
@@ -513,36 +554,145 @@ function music(mode){ if(musicMode===mode)return; musicMode=mode; if(musicTimer)
 function buzz(ms){ if(SET.buzz&&navigator.vibrate)try{navigator.vibrate(ms);}catch(e){} }
 
 /* ============ 案件 ============ */
+/* 案件：crime 罪名／plea 辯解／ideal 合理處分嚴重度（換算等級見 idealLevel）
+   tag 類別（決定判決連鎖後果）／ev 證據（證據弱時 ideal 會比罪名看起來輕，先看證據再判）
+   react 被告對公正／太重／太輕判決的不同反應 */
+function C(crime,plea,ideal,tag,ev,rf,rh,rl){
+  return {crime:crime,plea:plea,ideal:ideal,tag:tag||'misc',ev:ev||'',
+    react:{fair:rf||'',harsh:rh||'',lenient:rl||''}};
+}
 var CASES=[
- ['上課偷吃雞排，香味飄滿整間教室','「香味是隔壁班飄過來的啦！」',150],
- ['沒交作業第 8 次','「作業被狗咬走了…我家沒養狗就是了。」',200],
- ['抄同學作業，連名字都一起抄','「這叫致敬，致敬懂嗎？」',250],
- ['上課睡覺，打呼聲比艾陵老師講課還大','「我在夢裡也有在上課啊。」',100],
- ['把整盒粉筆藏起來，艾陵老師沒粉筆可用','「我以為那是糖果…」',150],
- ['遲到，理由是被校門口的貓攔住','「牠真的擋在路中間不走！」',50],
- ['上課玩手機被抓第 3 次','「我在查字典，查『手機』怎麼寫。」',200],
- ['在黑板上畫班導艾陵的醜圖','「這是藝術，你們不懂。」',300],
- ['偷喝同學珍奶，只留下珍珠','「珍珠比較好吃嘛。」',200],
- ['考試傳紙條，上面寫著「答案是 C」','「我只是問他午餐吃什麼！」',400],
- ['把教室門鎖起來，全班進不來','「我以為今天放假…」',350],
- ['上課講話被記了十次','「我在幫同學解題耶。」',100],
- ['作業只寫「我不會」就交上去','「至少我很誠實。」',0],
- ['扶老奶奶過馬路，所以遲到','「真的啦，她還給我一顆糖。」',-1],
- ['幫全班訂雞排，被說擾亂秩序','「大家都有份，又不是只有我吃！」',-1],
- ['拿走教導主任的假髮，當拖把用','「…那個，我可以解釋。」',999],
- ['在校長室門口放鞭炮','「我想幫校長慶生。」',999],
- ['午休偷溜去合作社買布丁','「布丁在呼喚我。」',100],
- ['把同學的椅子抽走害他跌倒','「他先藏我鉛筆盒的！」',300],
- ['上課唱歌，還自帶伴奏','「這首歌很好聽欸。」',150],
- ['沒帶課本第 20 次','「課本在家裡睡覺，不忍心吵它。」',150],
- ['偷偷把教室時鐘調快，想提早下課','「時間管理大師就是我。」',250],
- ['幫艾陵老師擦黑板，不小心擦掉還沒抄的答案','「我只是想幫忙…對不起。」',-1],
- ['在走廊奔跑，撞到教官','「教官的肚子…啊不是，我錯了。」',200],
- ['把同學的書包藏到講台底下','「他找了三節課，超好笑。」',250],
- ['上課傳紙條約放學打球','「運動有益健康！」',50],
- ['值日生沒掃地就跑去打球','「地板看起來很乾淨啊。」',100],
- ['在課本上畫滿漫畫，被老師沒收','「那本是我畫最久的一本…」',100]
+ /* ---- 原有案件（補上證據與類別） ---- */
+ C('上課偷吃雞排，香味飄滿整間教室','「香味是隔壁班飄過來的啦！」',150,'food','證據：嘴角有油，抽屜裡有雞排袋','好啦我下課再吃…','一塊雞排而已欸！','老師要吃嗎？'),
+ C('沒交作業第 8 次','「作業被狗咬走了…我家沒養狗就是了。」',200,'homework','證據：作業登記簿連續 8 次空白'),
+ C('抄同學作業，連名字都一起抄','「這叫致敬，致敬懂嗎？」',250,'cheat','證據：兩本作業連錯字都一樣，名字還是別人的'),
+ C('上課睡覺，打呼聲比艾陵老師講課還大','「我在夢裡也有在上課啊。」',100,'sleep','證據：全班都聽到打呼聲','我去洗把臉…','睡一下而已嘛','（繼續睡）'),
+ C('把整盒粉筆藏起來，艾陵老師沒粉筆可用','「我以為那是糖果…」',150,'prank','證據：粉筆盒在他書包裡，一根不少'),
+ C('遲到，理由是被校門口的貓攔住','「牠真的擋在路中間不走！」',50,'late','證據：校門口真的有一隻貓在曬太陽'),
+ C('上課玩手機被抓第 3 次','「我在查字典，查『手機』怎麼寫。」',200,'phone','證據：螢幕還停在遊戲畫面'),
+ C('在黑板上畫班導艾陵的醜圖','「這是藝術，你們不懂。」',300,'respect','證據：黑板上還沒擦掉，簽名是他自己','我擦掉就是了…','藝術無罪！','老師你看，畫得很像吧'),
+ C('偷喝同學珍奶，只留下珍珠','「珍珠比較好吃嘛。」',200,'food','證據：吸管上有他的牙印'),
+ C('考試傳紙條，上面寫著「答案是 C」','「我只是問他午餐吃什麼！」',400,'cheat','證據：紙條被攔截，字跡是他的'),
+ C('把教室門鎖起來，全班進不來','「我以為今天放假…」',350,'prank','證據：鑰匙在他口袋裡'),
+ C('上課講話被記了十次','「我在幫同學解題耶。」',100,'misc','證據：風紀股長紀錄十次，旁邊同學點頭作證他在解題'),
+ C('作業只寫「我不會」就交上去','「至少我很誠實。」',0,'homework','證據：作業本上真的只有三個字，但全班都說他有來問問題'),
+ C('扶老奶奶過馬路，所以遲到','「真的啦，她還給我一顆糖。」',-1,'good','證據：口袋裡真的有一顆糖，警衛也看到了','謝謝老師！','好人沒好報…','老師英明！'),
+ C('幫全班訂雞排，被說擾亂秩序','「大家都有份，又不是只有我吃！」',-1,'good','證據：訂單上寫全班 32 份，他自己那份還沒吃'),
+ C('拿走教導主任的假髮，當拖把用','「…那個，我可以解釋。」',999,'respect','證據：假髮還在他手上，主任光著頭站在門口'),
+ C('在校長室門口放鞭炮','「我想幫校長慶生。」',999,'contraband','證據：鞭炮屑滿地，他手上還有打火機'),
+ C('午休偷溜去合作社買布丁','「布丁在呼喚我。」',100,'food','證據：手上還拿著布丁，湯匙都拆了'),
+ C('把同學的椅子抽走害他跌倒','「他先藏我鉛筆盒的！」',300,'fight','證據：全班都看到，同學屁股還在痛','對不起啦…','他先惹我的！','嘿嘿，下次不敢了'),
+ C('上課唱歌，還自帶伴奏','「這首歌很好聽欸。」',150,'misc','證據：他桌上放著自製節奏棒'),
+ C('沒帶課本第 20 次','「課本在家裡睡覺，不忍心吵它。」',150,'homework','證據：書包裡只有零食和漫畫'),
+ C('偷偷把教室時鐘調快，想提早下課','「時間管理大師就是我。」',250,'prank','證據：時鐘快了 20 分鐘，他站在椅子旁邊'),
+ C('幫艾陵老師擦黑板，不小心擦掉還沒抄的答案','「我只是想幫忙…對不起。」',-1,'good','證據：黑板擦還在他手上，他一臉快哭了','謝謝老師，我下次先問','我只是想幫忙…','老師最好了'),
+ C('在走廊奔跑，撞到教官','「教官的肚子…啊不是，我錯了。」',200,'misc','證據：教官本人站在門口作證'),
+ C('把同學的書包藏到講台底下','「他找了三節課，超好笑。」',250,'prank','證據：書包還在講台底下，上面有他的指紋…和貼紙'),
+ C('上課傳紙條約放學打球','「運動有益健康！」',50,'note','證據：紙條寫著「放學球場見」，沒有別的'),
+ C('值日生沒掃地就跑去打球','「地板看起來很乾淨啊。」',100,'misc','證據：掃把還靠在牆邊，地板都是紙屑'),
+ C('在課本上畫滿漫畫，被老師沒收','「那本是我畫最久的一本…」',100,'misc','證據：課本每一頁都有漫畫，畫得還不錯'),
+ /* ---- 手機 ---- */
+ C('上課用手機看球賽直播，還歡呼出聲','「剛剛那球太精彩了嘛！」',200,'phone','證據：手機還在播放，音量開到最大','好啦我關掉…','看球賽也有罪喔','老師，剛剛進球了欸'),
+ C('手機鬧鐘上課響了三次','「我設的是起床鬧鐘，忘記關了…」',100,'phone','證據：鬧鐘標題寫著「起床上學！！」'),
+ C('被指控上課滑手機','「我手機在書包裡，根本沒拿出來！」',0,'phone','證據不足：手機在書包裡沒開機，只有同學口頭指控','謝謝老師查清楚','沒證據也判喔？','老師英明'),
+ C('上課偷拍同學睡覺照，還做成貼圖','「他睡覺的樣子太好笑了…」',250,'phone','證據：貼圖已經傳到班級群組'),
+ /* ---- 偷吃／食物 ---- */
+ C('偷吃同學便當裡的雞腿','「我以為他不吃了…」',250,'food','證據：雞腿骨在他的抽屜裡'),
+ C('把早餐分給沒吃早餐的同學，被說上課吃東西','「他肚子叫超大聲，我才分的。」',-1,'good','證據：全班作證他只分沒吃，還把自己的牛奶也給了'),
+ C('上課偷吃科學麵，捏碎的聲音全班都聽到','「捏碎才好吃啊…」',100,'food','證據：桌上全是科學麵碎屑'),
+ C('在教室煮泡麵，熱水還灑了一地','「合作社的泡麵要配熱水才對味。」',250,'food','證據：泡麵還在冒煙，地板濕了一片'),
+ /* ---- 紙條 ---- */
+ C('傳紙條約同學放學單挑','「我只是約他打球啦，單挑籃球！」',300,'fight','證據：紙條寫著「放學後門見，不來是小狗」','好啦我去道歉','是他先嗆我的！','老師放心，我們打球而已'),
+ C('紙條畫滿愛心傳給隔壁同學','「那是…那是美術作業啦。」',50,'note','證據：紙條被攔截，內容只有愛心和名字'),
+ C('把紙條折成飛機射中艾陵老師的頭','「我瞄準的是窗外…」',200,'note','證據：紙飛機還插在老師頭髮上'),
+ /* ---- 睡覺 ---- */
+ C('午休睡到上課還在睡，叫了三次叫不醒','「我夢到放假了…」',100,'sleep','證據：臉上還有桌子的壓痕'),
+ C('用課本擋臉睡覺，還定時翻頁裝忙','「我有在看書，只是看得很慢。」',150,'sleep','證據：課本拿反了，頁碼三節課沒變'),
+ C('上課睡覺還說夢話喊「再來一碗」','「我夢到吃到飽…」',50,'sleep','證據：前後左右都聽到了'),
+ /* ---- 遲到 ---- */
+ C('遲到，理由是公車坐過站坐到總站','「我睡著了，醒來已經在總站。」',50,'late','證據：他手上有總站的轉乘票'),
+ C('翻牆進校園被教官抓到','「校門太遠了嘛…」',300,'late','證據：褲子勾破一個洞，牆上有他的鞋印'),
+ C('遲到還先去合作社買早餐才進教室','「不吃早餐會昏倒欸。」',150,'late','證據：早餐還熱的，收據時間是上課後十分鐘'),
+ /* ---- 吵架／衝突 ---- */
+ C('為了最後一顆布丁跟同學推擠','「那顆布丁是我先看到的！」',200,'fight','證據：布丁掉在地上，兩個人都沒吃到'),
+ C('把同學推向樓梯口，幸好同學抓住欄杆','「我只是輕輕推一下…」',400,'fight','證據：監視器拍到推人，同學嚇到臉色發白','對不起，我真的錯了','他先罵我的！','謝謝老師…我會道歉'),
+ C('在廁所牆上寫同學的壞話','「那不是我寫的，字很像而已。」',350,'fight','證據：筆跡跟他的作業一模一樣'),
+ C('跟同學吵架，吵到把對方課本丟出窗外','「他先把我的筆折斷的！」',300,'fight','證據：課本還掛在窗外的樹上'),
+ /* ---- 作弊 ---- */
+ C('考試把公式寫在橡皮擦上','「橡皮擦本來就是拿來寫的…嗎？」',300,'cheat','證據：橡皮擦四面都寫滿公式'),
+ C('考試用手機查答案被抓','「我在查時間啦…」',400,'cheat','證據：搜尋紀錄就是考題'),
+ C('答案跟隔壁全一樣，被指控作弊','「我們一起讀書的，當然一樣！」',100,'cheat','證據不足：連錯的都一樣，但沒人抓到傳遞答案','我下次坐遠一點','沒抓到也判？','老師相信我！'),
+ C('偷看老師成績冊，還改了自己的分數','「我只是幫老師校對…」',400,'cheat','證據：成績冊上的字跡跟他的一樣，59 改成 89'),
+ /* ---- 違禁品 ---- */
+ C('帶電動玩具到校，上課偷玩','「它自己叫的，不是我按的。」',200,'contraband','證據：玩具還在唱歌，藏在抽屜裡'),
+ C('書包裡藏了整包鞭炮','「那是…過年剩下的啦。」',400,'contraband','證據：整包鞭炮加打火機，就在書包裡'),
+ C('帶寵物倉鼠來上課，倉鼠跑出來全班尖叫','「牠想來上學嘛…」',150,'contraband','證據：倉鼠剛在講台底下被抓到，還在啃粉筆'),
+ C('在垃圾桶裡放火燒紙屑','「我想試試看會不會燒起來…」',999,'contraband','證據：垃圾桶還在冒煙，他手上有火柴'),
+ /* ---- 作業 ---- */
+ C('作業抄解答，還抄錯頁','「解答寫得太像課本了…」',200,'homework','證據：他寫的是下一課的答案'),
+ C('幫同學講解作業，講到自己沒寫完','「他一直問，我就一直講…」',0,'good','證據：同學作證他教了一整節課，自己的作業寫一半'),
+ C('把全班的作業藏起來，讓大家都沒交','「我想看老師會不會生氣…」',400,'prank','證據：32 本作業全在他置物櫃裡'),
+ /* ---- 惡作劇／破壞 ---- */
+ C('在艾陵老師椅子上放放屁墊','「老師坐下去的聲音超好笑…對不起。」',250,'prank','證據：放屁墊還在椅子上，他笑到蹲下'),
+ C('把粉筆換成白色蠟筆，老師寫不出字','「我想說粉筆怎麼變硬了…」',200,'prank','證據：黑板上全是蠟筆痕，蠟筆在他口袋'),
+ C('弄壞教室投影機，還裝沒事','「它自己壞的，我碰一下就黑了。」',350,'property','證據：投影機線被他扯斷，監視器有拍到'),
+ C('偷拿福利社布丁沒付錢','「我忘記帶錢，想說下次一起付…」',300,'property','證據：福利社阿姨認出他，布丁盒在他書包'),
+ C('在走廊用滑板代步，差點撞到人','「這樣比較快嘛。」',250,'misc','證據：滑板還靠在教室門口'),
+ /* ---- 對老師／好事 ---- */
+ C('模仿艾陵老師講話，全班笑翻','「我模仿得很像吧，老師？」',150,'respect','證據：全班還在笑，他還在學老師走路'),
+ C('幫艾陵老師搬作業本，所以遲到進教室','「作業本太重了，我搬了兩趟。」',-1,'good','證據：講桌上整齊疊著他搬來的作業本'),
+ C('把校服外套借給淋雨的同學，自己穿背心被記服儀','「他全身濕透了，我外套比較乾。」',0,'good','證據：同學穿著他的外套，上面有他的名牌'),
+ C('上課舉手搶答十次，被說擾亂秩序','「我都知道答案，不舉手很痛苦欸。」',0,'misc','證據：十次答案全對，只是太興奮'),
+ C('午休在教室開演唱會，用掃把當麥克風','「我的粉絲在等我…」',150,'misc','證據：掃把還拿在手上，台下三個同學在揮手'),
+ C('帶頭喊 67，全班跟著喊到隔壁班抗議','「67！67！老師你也喊啊！」',150,'meme','證據：隔壁班老師站在門口，臉很臭','好啦不喊了…67','喊 67 也有罪喔','67！67！67！'),
+ C('在校長室廣播唱歌，全校都聽到了','「我想讓大家開心一下…」',999,'respect','證據：廣播錄音就是他的聲音'),
+ C('把教導主任的車鑰匙藏起來','「主任找不到鑰匙的樣子很好笑…」',400,'prank','證據：鑰匙在他鞋子裡，主任在停車場找了一小時'),
+ /* ---- 生物課（艾陵是生物老師） ---- */
+ C('生物實驗把顯微鏡倍率轉到最大，還把玻片壓裂','「我想看細胞的毛孔…」',200,'property','證據：玻片裂成兩半，顯微鏡還停在最高倍率','我賠玻片…','看清楚一點也有罪喔','老師，細胞好大喔'),
+ C('偷拿實驗室標本瓶，把裡面的葉子換成塑膠葉','「這樣它就不會枯了啊。」',250,'prank','證據：塑膠葉上有他的指紋，真葉子在他口袋','我換回來就是了','塑膠比較耐用欸','老師你看不出來吧'),
+ C('生物小考把粒線體寫成「發電廠廠長」','「老師你上課這樣比喻的！」',0,'homework','證據：考卷上其他答案全對，只有這格寫得太有創意','謝謝老師，我補正式名稱','比喻錯了嗎','廠長很貼切啊'),
+ C('上生物課偷養的豆芽長到抽屜外，被說擾亂秩序','「它自己長的，我沒叫它長。」',50,'contraband','證據：豆芽長得很好，紀錄表每天都有寫','我搬去窗台…','植物長大也有罪喔','老師，它快開花了'),
+ C('把光合作用公式寫反，還教隔壁同學','「我以為植物是吸氧氣的…」',150,'homework','證據：兩本筆記公式都反了，字跡是他的','我重寫十遍…','教錯而已嘛','老師我現在會了'),
+ C('實驗課偷喝量筒裡的水，說是品嚐實驗','「我以為是飲用水…」',300,'contraband','證據：量筒空了，他臉色不太好，幸好只是蒸餾水','對不起，我去保健室…','喝水也有罪喔','老師，我沒事'),
+ C('幫艾陵老師澆窗台植物，還把枯葉全剪掉','「老師，植物看起來精神多了。」',-1,'good','證據：盆栽整齊，枯葉在垃圾桶，他手上有剪刀','謝謝老師','幫忙也判喔？','植物說謝謝'),
+ C('把青蛙標本藏進同學書包，嚇得全班尖叫','「我只是想讓他認識生物多樣性…」',300,'prank','證據：標本瓶還在他手上，同學站在椅子上','對不起啦…','標本又不會咬人','老師，他反應超大'),
+ C('生物作業畫細胞圖，畫成一顆荷包蛋','「細胞核是蛋黃，細胞質是蛋白，很像啊。」',100,'homework','證據：作業本上真的是一顆荷包蛋，標籤倒是全對','我重畫…','明明很像','老師，餓了嗎'),
+ C('上課丟紙團砸艾陵老師，被光合盾擋下還不承認','「紙團自己飛過去的…」',250,'respect','證據：紙團上寫著他的名字，盾上還留著紙屑','我錯了…老師盾好強','丟紙團而已欸','老師，再丟一次看看'),
+ C('偷把實驗室試管換成珍奶吸管','「粗細剛剛好嘛。」',200,'prank','證據：試管架上插滿吸管，試管在他書包','我換回來…','吸管比較便宜','老師，珍奶要嗎'),
+ C('照顧班級生態瓶一個月，魚蝦水草都活得很好','「每天換水而已啦。」',-1,'good','證據：生態瓶水清澈，紀錄表寫滿一個月','謝謝老師！','照顧魚也判喔','老師，蝦子生寶寶了')
 ];
+/* 周川勝專屬案件（他當被告時抽） */
+var ZHOU_CASES=[
+ C('站在桌上做 67 手勢，全班跟著喊','「67！67！老師你也一起啊！」',150,'meme','證據：全班都在喊，桌上還有他的鞋印','好啦我坐下…67','67 是信仰欸！','67！67！67！'),
+ C('教全班做 67 手勢，上課變成 67 課','「大家學得很快欸，老師。」',200,'meme','證據：全班手勢整齊劃一，他站在講台旁邊教'),
+ C('把黑板寫滿 67，老師沒地方寫字','「黑板太空了，我幫忙裝飾。」',200,'meme','證據：黑板上 67 個「67」，他數過了'),
+ C('午休巡迴各班表演 67，吵醒三個班','「他們都說好看欸。」',250,'meme','證據：三個班的班導一起站在門口')
+];
+/* 湯毓婷有來上課時的專屬案件 */
+var TANG_CASES=[
+ C('遲到進教室，還先跟全班打招呼','「老師早安！我有帶早餐…」',100,'late','證據：她提著早餐，全班都在看她','下次我早點出門…','我有帶早餐欸','老師最好了！'),
+ C('帶早餐分給全班，被說上課吃東西','「大家沒吃早餐會餓嘛。」',-1,'good','證據：早餐分完了，她自己那份還沒吃'),
+ C('作業寫在餐巾紙上交上來','「我作業本忘在早餐店了…」',100,'homework','證據：餐巾紙上寫滿答案，還有油漬'),
+ C('睡過頭，理由是鬧鐘被貓按掉','「我家貓真的很聰明。」',50,'late','證據：她手機裡有貓踩鬧鐘的照片')
+];
+/* 各類別被告反應（案件沒寫專屬反應時用） */
+var TAG_REACT={
+ phone:{fair:'好啦，手機先放老師那…',harsh:'才滑一下而已欸！',lenient:'老師最好了！（繼續滑）'},
+ food:{fair:'好啦下課再吃…',harsh:'吃東西也有罪喔！',lenient:'老師要不要吃一口？'},
+ note:{fair:'紙條給老師…',harsh:'寫紙條而已欸！',lenient:'嘿嘿，沒被發現'},
+ sleep:{fair:'我去洗把臉…',harsh:'睡一下而已嘛',lenient:'（繼續睡）'},
+ late:{fair:'下次我早點出門',harsh:'我真的有理由啦！',lenient:'老師最好了'},
+ fight:{fair:'好啦我去道歉',harsh:'是他先惹我的！',lenient:'哼，下次還敢'},
+ cheat:{fair:'我錯了…',harsh:'大家都嘛有抄！',lenient:'嘿嘿，沒抓到'},
+ contraband:{fair:'東西給老師保管…',harsh:'這又沒什麼！',lenient:'藏好一點就沒事了'},
+ homework:{fair:'我補寫就是了…',harsh:'作業太多了啦！',lenient:'老師放過我了！'},
+ prank:{fair:'對不起啦…',harsh:'開玩笑而已欸！',lenient:'下次玩更大的'},
+ property:{fair:'我會賠的…',harsh:'又不是故意的！',lenient:'沒事沒事'},
+ respect:{fair:'老師對不起…',harsh:'老師開不起玩笑喔',lenient:'老師你人真好'},
+ good:{fair:'謝謝老師！',harsh:'好人沒好報…',lenient:'老師英明！'},
+ meme:{fair:'好啦不喊了…67',harsh:'67 是信仰欸！',lenient:'67！67！67！'},
+ misc:{fair:'好啦我知道了',harsh:'這樣也判喔？',lenient:'老師最好了'}
+};
 var BOO=['太過分了！','暴君！','好好判啊！','這什麼判決！','抗議！','班導了不起喔！','艾陵老師太狠了！'];
 var CHEER=['判得好！','公正！','就是這樣！','老師英明！','艾陵老師公正！'];
 var SOFT=['太輕了吧！','這樣也行？','放水喔！'];
@@ -556,7 +706,8 @@ var G={mode:'start',paused:false,judged:0,total:0,fair:0,harsh:0,lenient:0,ko:0,
   tangArriveAt:3,dimT:0,quakeT:0,dismissal:false,interactFn:null,phaseLabel:'早自習',
   sandbox:false,zone:'class',day:1,semesterDays:10,clock:480,periodName:'早自習',weather:'晴天',
   stage:'class',stageT:0,koAtBoss:0,zhouItem:false,zhouEquipped:false,unlocked:{},
-  dayEvent:'',schedule:[],items:{snack:1},hidden:{},chests:{}};
+  shieldOn:false,shieldHold:false,shieldEnergy:100,shieldFlash:0,paperT:2.6,paperWind:null,paperSeen:0,
+  dayEvent:'',schedule:[],items:{snack:1},hidden:{},chests:{},forcedCases:[]};
 var tangStudent=null,zhouStudent=null,tangAbsenceCount=0;
 var cur=null;
 
@@ -898,6 +1049,210 @@ function restoreChairFor(s){
 
 var ROOM={x:9.2,zMin:-6.2,zMax:13.0};
 var DESK={topY:1.02,z:-4.55};
+/* ============ 生物黑板：真的逐筆寫板書／畫圖（canvas 貼圖即時重繪） ============ */
+var BIO_LESSONS=[
+ {id:'cell',title:'細胞：生命的基本單位',lines:['細胞膜：守門員，控制進出','細胞核：指揮中心，藏著 DNA','粒線體：發電廠，產生能量','葉綠體：植物專屬，行光合作用'],diagram:'cell',
+  cheer:'粒線體是發電廠！',note:'細胞圖抄好了'},
+ {id:'photo',title:'光合作用',lines:['6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂','葉綠體吸收陽光','把二氧化碳和水做成葡萄糖','放出的氧氣，來自水'],diagram:'photo',
+  cheer:'原來氧氣來自水！',note:'公式抄好了'},
+ {id:'dna',title:'DNA：遺傳密碼',lines:['雙股螺旋，像旋轉樓梯','A 配 T、C 配 G','基因是 DNA 上的一段指令','決定你的髮色、血型與特徵'],diagram:'dna',
+  cheer:'A 配 T、C 配 G！',note:'DNA 圖好帥'},
+ {id:'eco',title:'生態系與食物鏈',lines:['生產者：植物先把陽光變食物','消費者：草食 → 肉食','分解者：細菌與真菌回收養分','少了任何一環，整條鏈都會晃'],diagram:'eco',
+  cheer:'分解者也很重要！',note:'食物鏈抄好了'},
+ {id:'micro',title:'顯微鏡下的世界',lines:['先低倍找目標，再轉高倍','玻片要放正，焦距慢慢調','洋蔥表皮細胞像一格格房間','看見細胞壁，就是植物細胞'],diagram:'micro',
+  cheer:'等一下換我看！',note:'顯微鏡步驟抄好了'}
+];
+var BOARD={lesson:-1,progress:0,mode:'title',anim:null,mesh:null,canvas:null,ctx:null,tex:null,
+  answer:'',lastReward:-99,knockCd:0,quizIdx:0,handT:0,redrawT:0,stats:{write:0,draw:0,knock:0,erase:0,quiz:0}};
+function boardChalk(g,txt,x,y,font,color,alpha,align){
+  g.save();g.globalAlpha=alpha==null?1:alpha;g.font=font;g.textAlign=align||'left';g.textBaseline='middle';
+  g.fillStyle='rgba(255,255,255,.16)';g.fillText(txt,x+1.5,y+1.5);
+  g.fillStyle=color||'#f4f7ee';g.fillText(txt,x,y);g.restore();
+}
+function boardLine(g,x1,y1,x2,y2,q,color,w){
+  if(q<=0)return;q=clamp(q,0,1);
+  g.save();g.strokeStyle=color||'#f4f7ee';g.lineWidth=w||5;g.lineCap='round';g.globalAlpha=.92;
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(x2-x1)*q,y1+(y2-y1)*q);g.stroke();g.restore();
+}
+function boardCircle(g,x,y,r,q,color,w,fill){
+  if(q<=0)return;q=clamp(q,0,1);
+  g.save();g.strokeStyle=color||'#f4f7ee';g.lineWidth=w||5;g.globalAlpha=.92;
+  if(fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();}
+  g.beginPath();g.arc(x,y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*q);g.stroke();g.restore();
+}
+function drawBoardDiagram(g,type,q){
+  var cx=1165,cy=285,i,a,x,y;
+  if(type==='cell'){
+    boardCircle(g,cx,cy,150,q*1.6,'#dff7d2',7,'rgba(87,217,119,.10)');
+    boardCircle(g,cx-18,cy-8,58,(q-.18)*2.2,'#ffe9a8',6,'rgba(255,183,3,.16)');
+    boardCircle(g,cx-18,cy-8,20,(q-.34)*3,'#ffb3ab',5,'rgba(224,90,122,.35)');
+    [[-105,72,.5],[82,-88,-.4],[105,62,.9],[-72,-102,-.8]].forEach(function(m,mi){
+      var mq=clamp((q-.42-mi*.1)*4,0,1);if(mq<=0)return;
+      g.save();g.translate(cx+m[0],cy+m[1]);g.rotate(m[2]);g.globalAlpha=mq;
+      g.strokeStyle='#8fe07a';g.lineWidth=5;g.beginPath();g.ellipse(0,0,38,17,0,0,7);g.stroke();
+      g.beginPath();g.moveTo(-28,0);g.quadraticCurveTo(-10,-10,2,0);g.quadraticCurveTo(14,10,28,0);g.stroke();g.restore();});
+    if(q>.55){boardLine(g,cx+118,cy-105,cx+205,cy-150,(q-.55)*3,'#dff7d2',3);
+      boardChalk(g,'細胞膜',cx+212,cy-158,'700 34px "Noto Serif TC",sans-serif','#dff7d2',clamp((q-.62)*4,0,1));}
+    if(q>.68){boardLine(g,cx+28,cy-38,cx+190,cy-58,(q-.68)*3,'#ffe9a8',3);
+      boardChalk(g,'細胞核',cx+198,cy-62,'700 34px "Noto Serif TC",sans-serif','#ffe9a8',clamp((q-.74)*4,0,1));}
+    if(q>.8){boardLine(g,cx+92,cy+72,cx+198,cy+112,(q-.8)*3,'#8fe07a',3);
+      boardChalk(g,'粒線體',cx+206,cy+118,'700 34px "Noto Serif TC",sans-serif','#8fe07a',clamp((q-.86)*4,0,1));}
+  }else if(type==='photo'){
+    var sq=clamp(q*2.4,0,1);
+    boardCircle(g,cx-150,cy-128,42,sq,'#ffd75e',6,'rgba(255,215,94,.22)');
+    for(i=0;i<8;i++){a=i*Math.PI/4;boardLine(g,cx-150+Math.cos(a)*54,cy-128+Math.sin(a)*54,
+      cx-150+Math.cos(a)*78,cy-128+Math.sin(a)*78,clamp((q-.08-i*.025)*4,0,1),'#ffd75e',5);}
+    var lq=clamp((q-.18)*2.2,0,1);
+    if(lq>0){g.save();g.translate(cx+28,cy+28);g.rotate(-.55);g.globalAlpha=lq;
+      g.strokeStyle='#8fe07a';g.fillStyle='rgba(87,217,119,.16)';g.lineWidth=7;
+      g.beginPath();g.ellipse(0,0,150,72,0,0,7);g.fill();g.stroke();
+      g.beginPath();g.moveTo(-145,0);g.lineTo(145,0);g.stroke();
+      for(i=-3;i<=3;i++){if(!i)continue;g.beginPath();g.moveTo(i*34,0);
+        g.quadraticCurveTo(i*40,-34*Math.sign(i||1),i*52,-52);g.stroke();
+        g.beginPath();g.moveTo(i*34,0);g.quadraticCurveTo(i*40,34,i*52,52);g.stroke();}
+      g.restore();}
+    boardLine(g,cx-118,cy-72,cx-48,cy-8,clamp((q-.42)*3,0,1),'#ffd75e',6);
+    boardChalk(g,'陽光',cx-205,cy-28,'700 36px "Noto Serif TC",sans-serif','#ffd75e',clamp((q-.48)*4,0,1));
+    boardChalk(g,'CO₂ + H₂O',cx-92,cy+150,'700 38px "Noto Serif TC",sans-serif','#9fd0ee',clamp((q-.58)*4,0,1),'center');
+    boardLine(g,cx+52,cy+142,cx+132,cy+142,clamp((q-.68)*3,0,1),'#f4f7ee',6);
+    boardLine(g,cx+112,cy+126,cx+136,cy+142,clamp((q-.74)*4,0,1),'#f4f7ee',6);
+    boardLine(g,cx+112,cy+158,cx+136,cy+142,clamp((q-.74)*4,0,1),'#f4f7ee',6);
+    boardChalk(g,'O₂ ↑',cx+205,cy+140,'900 44px "Noto Serif TC",sans-serif','#b6f09a',clamp((q-.8)*4,0,1),'center');
+  }else if(type==='dna'){
+    var dq=clamp(q*1.25,0,1);
+    for(var strand=0;strand<2;strand++){
+      g.save();g.strokeStyle=strand?'#9fd0ee':'#ffb3ab';g.lineWidth=7;g.lineCap='round';g.beginPath();
+      var steps=Math.max(2,Math.floor(90*dq));
+      for(i=0;i<=steps;i++){var yy=cy-165+i*(330/90);
+        var xx=cx+Math.sin(i/90*Math.PI*4+(strand?Math.PI:0))*82;
+        if(i===0)g.moveTo(xx,yy);else g.lineTo(xx,yy);}
+      g.stroke();g.restore();}
+    for(i=0;i<9;i++){var ry=cy-145+i*36,rq=clamp((q-.18-i*.07)*4,0,1);
+      var off=Math.sin((ry-(cy-165))/330*Math.PI*4)*82;
+      boardLine(g,cx-off,ry,cx+off,ry,rq,i%2?'#ffe9a8':'#b6f09a',5);
+      if(rq>.6)boardChalk(g,i%2?'C—G':'A—T',cx+150,ry,'700 30px sans-serif',
+        i%2?'#ffe9a8':'#b6f09a',clamp((rq-.6)*3,0,1));}
+  }else if(type==='eco'){
+    var items=[['陽光','#ffd75e'],['植物','#8fe07a'],['兔子','#f4f7ee'],['狐狸','#ffb36b']];
+    items.forEach(function(it,ii){
+      var bx=cx-255+ii*138,by=cy+(ii%2?-58:42),bq=clamp((q-ii*.17)*3.2,0,1);
+      if(bq<=0)return;
+      g.save();g.globalAlpha=bq;g.strokeStyle=it[1];g.lineWidth=5;
+      g.strokeRect(bx-56,by-42,112,84);g.restore();
+      boardChalk(g,it[0],bx,by,'900 38px "Noto Serif TC",sans-serif',it[1],bq,'center');
+      if(ii<3){var ny=cy+((ii+1)%2?-58:42);
+        boardLine(g,bx+58,by,bx+80,ny,clamp((q-.12-ii*.17)*3.4,0,1),'#f4f7ee',6);}});
+    boardChalk(g,'分解者回收養分 ↺',cx,cy+158,'700 36px "Noto Serif TC",sans-serif','#c9b8ff',
+      clamp((q-.72)*4,0,1),'center');
+  }else if(type==='micro'){
+    var mq2=clamp(q*1.7,0,1);
+    boardLine(g,cx-95,cy+150,cx+105,cy+150,mq2,'#f4f7ee',9);
+    boardLine(g,cx-62,cy+150,cx-62,cy-92,clamp((q-.12)*2.4,0,1),'#f4f7ee',9);
+    boardLine(g,cx-62,cy-92,cx+42,cy-150,clamp((q-.24)*2.4,0,1),'#9fd0ee',16);
+    boardCircle(g,cx+58,cy-158,25,clamp((q-.36)*3,0,1),'#9fd0ee',6);
+    boardLine(g,cx-105,cy+58,cx+88,cy+58,clamp((q-.42)*2.6,0,1),'#ffe9a8',8);
+    boardCircle(g,cx-8,cy+42,17,clamp((q-.5)*3,0,1),'#ffe9a8',5);
+    boardCircle(g,cx+168,cy+72,92,clamp((q-.55)*2.4,0,1),'#dff7d2',6,'rgba(87,217,119,.10)');
+    [[-38,-24],[28,-34],[-8,28],[44,24],[-48,34]].forEach(function(c,ci){
+      boardCircle(g,cx+168+c[0],cy+72+c[1],24,clamp((q-.68-ci*.05)*4,0,1),'#8fe07a',4);});
+    boardChalk(g,'洋蔥表皮細胞',cx+168,cy+196,'700 32px "Noto Serif TC",sans-serif','#dff7d2',
+      clamp((q-.84)*4,0,1),'center');
+  }
+}
+function drawBoard(){
+  var g=BOARD.ctx;if(!g)return;
+  var W=1536,H=512;
+  var grad=g.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,'#2b5a40');grad.addColorStop(.55,'#26503a');grad.addColorStop(1,'#1e4230');
+  g.fillStyle=grad;g.fillRect(0,0,W,H);
+  /* 粉筆灰痕（固定位置，重繪不閃爍） */
+  for(var i=0;i<46;i++){
+    var sx=(Math.sin(i*37.7)*.5+.5)*W,sy=(Math.cos(i*23.3)*.5+.5)*H;
+    g.save();g.globalAlpha=.035+(i%5)*.012;g.fillStyle='#ffffff';
+    g.beginPath();g.ellipse(sx,sy,60+(i%7)*22,9+(i%4)*5,(i%9)*.35,0,7);g.fill();g.restore();}
+  g.strokeStyle='rgba(255,255,255,.20)';g.lineWidth=3;g.strokeRect(18,18,W-36,H-36);
+  boardChalk(g,'218 班 · 班導兼生物老師 艾陵',64,52,'700 34px "Noto Serif TC",sans-serif','#cfe8d4',.92);
+  boardChalk(g,'生物課',W-64,52,'900 36px "Noto Serif TC",sans-serif','#ffe9a8',.95,'right');
+  boardLine(g,64,82,W-64,82,1,'rgba(255,255,255,.35)',3);
+  if(BOARD.mode==='title'||BOARD.lesson<0){
+    boardChalk(g,'艾陵的生物教室',545,205,'900 96px "Noto Serif TC",sans-serif','#ffffff',1,'center');
+    boardChalk(g,'細胞 · 光合作用 · DNA · 生態系',545,305,'700 48px "Noto Serif TC",sans-serif','#ffe9a8',1,'center');
+    boardChalk(g,'走近黑板，開始上課',545,392,'700 40px "Noto Serif TC",sans-serif','#cfe8d4',.95,'center');
+    drawBoardDiagram(g,'cell',.92);
+  }else{
+    var lesson=BIO_LESSONS[BOARD.lesson],pr=BOARD.progress;
+    boardChalk(g,lesson.title,72,142,'900 68px "Noto Serif TC",sans-serif','#ffffff',clamp(pr*7,0,1));
+    boardLine(g,74,182,72+Math.min(700,lesson.title.length*68),182,clamp((pr-.08)*5,0,1),'#ffd75e',6);
+    lesson.lines.forEach(function(ln,li){
+      var lq=clamp((pr-.16-li*.15)*6,0,1);
+      if(lq<=0)return;
+      boardChalk(g,'•',86,238+li*62,'900 42px sans-serif','#8fe07a',lq);
+      /* 逐字出現：真的在寫 */
+      var shown=ln.slice(0,Math.max(1,Math.ceil(ln.length*lq)));
+      boardChalk(g,shown,124,238+li*62,'700 42px "Noto Serif TC",sans-serif',
+        li===0?'#ffe9a8':'#f4f7ee',1);
+    });
+    drawBoardDiagram(g,lesson.diagram,clamp((pr-.28)/.72,0,1));
+    if(BOARD.answer)
+      boardChalk(g,'答案：'+BOARD.answer,72,472,'900 38px "Noto Serif TC",sans-serif','#b6f09a',1);
+    else
+      boardChalk(g,'看黑板，抄筆記',72,472,'700 32px "Noto Serif TC",sans-serif','#cfe8d4',.8);
+  }
+  if(BOARD.tex)BOARD.tex.needsUpdate=true;
+}
+function setClassAttention(sec,quiet){
+  students.forEach(function(s){
+    if(s.state==='sit'){s.attentionT=Math.max(s.attentionT||0,sec);
+      if(quiet){s.duckT=Math.min(s.duckT||0,.35);s.moodSway*=.35;}}
+  });
+}
+function boardFace(){
+  if(G.walk){faceToward(Math.atan2(0-P.x,-6.05-P.z),8);P.pitch=lerp(P.pitch,-.01,.6);}
+}
+function boardAnimStart(type,dur,onDone){
+  BOARD.anim={type:type,t:0,dur:dur,from:BOARD.progress,
+    to:type==='erase'?0:1,onDone:onDone||null,tick:0,knocks:0};
+  BOARD.handT=dur;
+}
+function updateBoard(dt){
+  BOARD.knockCd=Math.max(0,BOARD.knockCd-dt);
+  BOARD.handT=Math.max(0,BOARD.handT-dt);
+  var a=BOARD.anim;if(!a)return;
+  a.t+=dt;var k=clamp(a.t/a.dur,0,1),e=k*k*(3-2*k);
+  if(a.type==='write'||a.type==='draw'||a.type==='erase'){
+    BOARD.progress=lerp(a.from,a.to,e);
+    BOARD.redrawT-=dt;
+    if(BOARD.redrawT<=0){drawBoard();BOARD.redrawT=.045;}
+    /* 粉筆落點跟著進度在黑板上移動，掉粉筆灰 */
+    var bx=lerp(-3.1,3.1,BOARD.progress),by=lerp(3.15,1.75,BOARD.progress);
+    if(a.type==='erase'){bx=lerp(-3.2,3.2,k);by=2.45+Math.sin(k*Math.PI*5)*.55;}
+    if(Math.random()<dt*22)
+      spawnP('chalk',bx+rnd(-.08,.08),by,ROOM.zMin+.34,rnd(-.25,.25),rnd(-.7,-.2),rnd(.25,.7),
+        {grav:1.6,drag:2.2,life:.65,sc:1.15,colors:[0xffffff,0xdff7d2,0xffe9a8]});
+    a.tick-=dt;
+    if(a.tick<=0){a.tick=a.type==='erase'?.16:.11;
+      if(a.type==='erase')noise(.07,.10,2600);
+      else tone(rnd(1750,2350),.035,'square',.018,rnd(1300,1700));}
+  }else if(a.type==='knock'){
+    var phase=k*3,hit=Math.floor(phase);
+    if(BOARD.mesh)BOARD.mesh.position.z=ROOM.zMin+.16+Math.max(0,Math.sin(phase*Math.PI))*.035;
+    if(hit>a.knocks&&hit<=3){a.knocks=hit;
+      var kx=-1.7+hit*1.7;
+      noise(.09,.42,760);tone(128,.16,'sine',.34,64);buzz(22);
+      spawnRing(kx,2.45,ROOM.zMin+.42,.95,.8,false,0xffffff);
+      spawnDust(kx,2.35,ROOM.zMin+.45,7,.85);
+      burst(kx,2.45,ROOM.zMin+.45,0xffffff,10,1.5,1.5,.035);
+      setClassAttention(3.2,true);
+    }
+  }
+  if(k>=1){
+    var done=a.onDone;BOARD.anim=null;
+    if(BOARD.mesh)BOARD.mesh.position.z=ROOM.zMin+.16;
+    drawBoard();
+    if(done)done();
+  }
+}
+
 (function buildRoom(){
   var floorTex=canvasTex(512,512,function(g){g.fillStyle='#c8a06a';g.fillRect(0,0,512,512);for(var i=0;i<8;i++){g.fillStyle=i%2?'#bd955c':'#cfa873';g.fillRect(0,i*64,512,64);g.fillStyle='rgba(90,60,30,.5)';g.fillRect(0,i*64,512,3);for(var j=0;j<4;j++)g.fillRect((j*128+i*64)%512,i*64,3,64);}});
   floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping; floorTex.repeat.set(4,4);
@@ -921,16 +1276,19 @@ var DESK={topY:1.02,z:-4.55};
     return g;}
   wall(19.6,0,ROOM.zMin,0); wall(19.6,0,ROOM.zMax,Math.PI);
   wall(20.4,-ROOM.x-.2,3.4,Math.PI/2); wall(20.4,ROOM.x+.2,3.4,-Math.PI/2);
-  var boardTex=canvasTex(1024,384,function(g){g.fillStyle='#26503a';g.fillRect(0,0,1024,384);
-    g.strokeStyle='rgba(255,255,255,.14)';for(var i=0;i<40;i++){g.beginPath();g.moveTo(Math.random()*1024,Math.random()*384);g.lineTo(Math.random()*1024,Math.random()*384);g.stroke();}
-    g.fillStyle='#fff';g.textAlign='center';g.font='900 92px "Noto Serif TC","PingFang TC",sans-serif';
-    g.fillText('218 班 · 班導艾陵',512,130);
-    g.font='700 46px "Noto Serif TC","PingFang TC",sans-serif';g.fillStyle='#ffe9a8';
-    g.fillText('艾陵老師的教室',512,215);
-    g.font='700 40px "Noto Serif TC","PingFang TC",sans-serif';g.fillStyle='#cfe8d4';
-    g.fillText('判決 · 巡堂 · 好好上課',512,300);});
-  var board=new THREE.Mesh(new THREE.BoxGeometry(7.6,2.5,.12),new THREE.MeshStandardMaterial({map:boardTex,roughness:.7}));
-  board.position.set(0,2.35,ROOM.zMin+.16); scene.add(board);
+  BOARD.canvas=document.createElement('canvas');BOARD.canvas.width=1536;BOARD.canvas.height=512;
+  BOARD.ctx=BOARD.canvas.getContext('2d');
+  BOARD.tex=new THREE.CanvasTexture(BOARD.canvas);
+  if(THREE.SRGBEncoding!==undefined)BOARD.tex.encoding=THREE.SRGBEncoding;
+  BOARD.tex.anisotropy=4;
+  drawBoard();
+  var board=new THREE.Mesh(new THREE.BoxGeometry(7.6,2.5,.12),
+    new THREE.MeshStandardMaterial({map:BOARD.tex,roughness:.72}));
+  board.position.set(0,2.35,ROOM.zMin+.16); board.castShadow=false;board.receiveShadow=true;
+  scene.add(board); BOARD.mesh=board;
+  box(7.9,.16,.24,0x8a6a42,0,3.68,ROOM.zMin+.2);
+  box(.16,2.72,.24,0x8a6a42,-3.92,2.35,ROOM.zMin+.2);
+  box(.16,2.72,.24,0x8a6a42,3.92,2.35,ROOM.zMin+.2);
   box(7.9,.14,.3,0x8a6a42,0,1.05,ROOM.zMin+.25);
   /* 後牆：肅靜／公正直幅＋雙開門＋榮譽榜＋時鐘（講桌看出去的畫面） */
   ['肅靜','公正'].forEach(function(t,i){var tex=canvasTex(128,512,function(g){g.fillStyle='#b3271e';g.fillRect(0,0,128,512);g.fillStyle='#fff';g.textAlign='center';g.font='900 92px "Noto Serif TC","PingFang TC",sans-serif';g.fillText(t[0],64,180);g.fillText(t[1],64,360);});
@@ -1195,8 +1553,8 @@ function campusRect(x1,x2,z1,z2){CAMPUS_RECTS.push({x1:x1,x2:x2,z1:z1,z2:z2});}
 
 /* ============ 細節建模：教室＋校園（靜態合併 Bucket，動態件獨立動畫） ============ */
 var DETAIL={fans:[],curtains:[],clouds:[],birds:[],flagSegs:[],steam:[],lanterns:[],
-  globe:null,clockSec:null,windowTex:null,projectorCone:null,led:null,sprinkler:null,
-  fountainJets:[],hangSigns:[]};
+  globe:null,globeBoost:0,clockSec:null,windowTex:null,projectorCone:null,led:null,sprinkler:null,
+  fountainJets:[],hangSigns:[],windowPanes:[],breeze:0,lab:null,classPlant:null,plantLeaves:[]};
 var DETAIL_T=0;
 function posterTex(title,lines,bg,fg,accent){
   return canvasTex(384,512,function(g){
@@ -1253,8 +1611,10 @@ function posterTex(title,lines,bg,fg,accent){
   for(i=0;i<5;i++){
     var wz=-2.2+i*3.4;
     var wp=new THREE.Mesh(new THREE.PlaneGeometry(2.34,1.94),
-      new THREE.MeshStandardMaterial({map:winTex,emissive:0xbfd9e8,emissiveIntensity:.28,roughness:.4}));
+      new THREE.MeshStandardMaterial({map:winTex,emissive:0xbfd9e8,emissiveIntensity:.28,roughness:.4,
+        transparent:true,opacity:.96}));
     wp.rotation.y=Math.PI/2; wp.position.set(-ROOM.x+.06,2.7,wz); scene.add(wp);
+    DETAIL.windowPanes.push({m:wp,z:wz,open:false,openK:0});
     BX(.34,.07,2.6,0xe8e2d0,-ROOM.x+.2,1.64,wz); /* 窗台 */
     /* 窗台盆栽 */
     CY(.11,.085,.17,0xb85c38,-ROOM.x+.22,1.76,wz-.8);
@@ -1328,7 +1688,7 @@ function posterTex(title,lines,bg,fg,accent){
     CY(.06,.06,.04,[0xe04a3a,0xffd75e,0x3aa653,0x3a7ae0][mi],mp[0],mp[1],ROOM.zMin+.26,{rx:Math.PI/2});
   });
   /* 右牆課表＋班規海報 */
-  var schedTex=posterTex('課 表',['國文 · 數學','英文 · 物理','歷史 · 地科','美術 · 體育','班會 · 自習'],
+  var schedTex=posterTex('課 表',['國文 · 數學','英文 · 生物','歷史 · 地科','美術 · 體育','班會 · 自習'],
     '#f7efda','#3a3d45','#1d4fc4');
   var sched=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.67),
     new THREE.MeshStandardMaterial({map:schedTex,roughness:.85}));
@@ -1463,7 +1823,7 @@ function posterTex(title,lines,bg,fg,accent){
     g.fillStyle='#5a3a22';g.fillRect(0,0,384,128);
     g.strokeStyle='#c9a45c';g.lineWidth=6;g.strokeRect(8,8,368,112);
     g.fillStyle='#ffe9a8';g.textAlign='center';
-    g.font='900 56px "Noto Serif TC",sans-serif';g.fillText('班導 · 艾陵',192,82);
+    g.font='900 56px "Noto Serif TC",sans-serif';g.font='900 46px "Noto Serif TC",sans-serif';g.fillText('班導 · 生物老師艾陵',192,82);
   });
   var nameplate=new THREE.Mesh(new THREE.BoxGeometry(1.05,.36,.06),
     new THREE.MeshStandardMaterial({map:nameTex,roughness:.6}));
@@ -1492,6 +1852,104 @@ function posterTex(title,lines,bg,fg,accent){
   var secHand=new THREE.Mesh(geoBox(.022,.32,.015),mat(0xe04a3a,.5));
   secHand.geometry.translate(0,.11,0); secG.add(secHand);
   DETAIL.clockSec=secG;
+
+  /* 生物實驗桌（黑板右側）：顯微鏡／標本瓶／試管／生態瓶，真的能互動 */
+  var labG=new THREE.Group(); labG.position.set(6.25,0,-5.48); scene.add(labG);
+  var labTop=new THREE.Mesh(geoBox(3.1,.1,.78),mat(0xe8e2d0,.55));
+  labTop.position.y=.92;labTop.castShadow=true;labTop.receiveShadow=true;labG.add(labTop);
+  var labBody=new THREE.Mesh(geoBox(2.9,.82,.66),mat(0x2e6a72,.7));
+  labBody.position.y=.45;labBody.castShadow=true;labG.add(labBody);
+  [-1.05,0,1.05].forEach(function(dx){
+    var drawer=new THREE.Mesh(geoBox(.82,.58,.04),mat(0x3a828c,.65));
+    drawer.position.set(dx,.47,.35);labG.add(drawer);
+    var handle=new THREE.Mesh(geoBox(.34,.045,.05),mat(0xd9b45c,.4));
+    handle.position.set(dx,.47,.39);labG.add(handle);});
+  var labSignTex=canvasTex(512,112,function(g){g.fillStyle='#1e5a34';g.fillRect(0,0,512,112);
+    g.fillStyle='#fff';g.textAlign='center';g.font='900 54px "Noto Serif TC",sans-serif';
+    g.fillText('生物實驗桌',256,74);});
+  var labSign=new THREE.Mesh(new THREE.PlaneGeometry(1.55,.34),
+    new THREE.MeshStandardMaterial({map:labSignTex,roughness:.7}));
+  labSign.position.set(0,1.72,-.34);labG.add(labSign);
+  /* 顯微鏡 */
+  var scopeG=new THREE.Group();scopeG.position.set(-1.05,.97,.02);labG.add(scopeG);
+  var scopeBase=new THREE.Mesh(geoBox(.42,.07,.3),mat(0x2a2e38,.45));scopeBase.position.y=.035;scopeG.add(scopeBase);
+  var scopeArm=new THREE.Mesh(geoBox(.09,.58,.09),mat(0x2a2e38,.45));
+  scopeArm.position.set(-.13,.34,0);scopeArm.rotation.z=.18;scopeG.add(scopeArm);
+  var scopeTube=new THREE.Mesh(geoCyl(.055,.07,.52,14),mat(0xc8ccd4,.3));
+  scopeTube.position.set(.02,.58,0);scopeTube.rotation.z=.5;scopeG.add(scopeTube);
+  var scopeEye=new THREE.Mesh(geoCyl(.075,.06,.1,14),mat(0x1c2a4a,.3));
+  scopeEye.position.set(-.11,.8,0);scopeEye.rotation.z=.5;scopeG.add(scopeEye);
+  var scopeStage=new THREE.Mesh(geoBox(.4,.035,.3),mat(0x3a3f46,.5));
+  scopeStage.position.set(.08,.24,0);scopeG.add(scopeStage);
+  var slide=new THREE.Mesh(geoBox(.24,.012,.09),
+    new THREE.MeshStandardMaterial({color:0xbfe9fb,transparent:true,opacity:.75,roughness:.2}));
+  slide.position.set(.08,.27,0);scopeG.add(slide);
+  var scopeLens=new THREE.Mesh(geoCyl(.035,.05,.14,12),mat(0xd9b45c,.35));
+  scopeLens.position.set(.08,.36,0);scopeG.add(scopeLens);
+  var scopeLight=new THREE.Mesh(geoSph(.045),
+    new THREE.MeshStandardMaterial({color:0xfff3c8,emissive:0xffdf9a,emissiveIntensity:.4}));
+  scopeLight.position.set(.08,.12,0);scopeG.add(scopeLight);
+  /* 標本瓶 x3（葉子／青蛙剪影／種子） */
+  var jars=[];
+  [[-.28,0x53a65a],[.12,0x3aa653],[.52,0xe0a83d]].forEach(function(jd,ji){
+    var jarG=new THREE.Group();jarG.position.set(jd[0],.97,-.12);labG.add(jarG);
+    var glass=new THREE.Mesh(geoCyl(.13,.14,.42,18),
+      new THREE.MeshStandardMaterial({color:0xbfe9fb,transparent:true,opacity:.34,roughness:.15}));
+    glass.position.y=.21;jarG.add(glass);
+    var liquid=new THREE.Mesh(geoCyl(.115,.125,.34,16),
+      new THREE.MeshStandardMaterial({color:0x9fd8c8,transparent:true,opacity:.55,roughness:.3}));
+    liquid.position.y=.18;jarG.add(liquid);
+    var specimen=new THREE.Mesh(geoSph(.085),mat(jd[1],.6));
+    specimen.scale.set(1,ji===1?.72:1.25,.55);specimen.position.y=.2;jarG.add(specimen);
+    if(ji===1){[-.05,.05].forEach(function(ex){
+      var eye=new THREE.Mesh(geoSph(.028),mat(0xffffff,.4));
+      eye.position.set(ex,.3,.07);jarG.add(eye);});}
+    var lid=new THREE.Mesh(geoCyl(.145,.145,.06,18),mat(0xb3271e,.5));
+    lid.position.y=.45;jarG.add(lid);
+    jars.push({g:jarG,specimen:specimen,ph:ji*2.1});});
+  /* 試管架 */
+  var rack=new THREE.Mesh(geoBox(.62,.07,.24),mat(0x8a6238,.65));
+  rack.position.set(1.12,1.02,.12);labG.add(rack);
+  var tubes=[];
+  [0xe05a7a,0x3aa6a0,0xffd75e,0x8a5ac9,0x53a65a].forEach(function(tc,ti){
+    var tubeG=new THREE.Group();tubeG.position.set(.9+ti*.12,1.05,.12);labG.add(tubeG);
+    var tube=new THREE.Mesh(geoCyl(.032,.028,.34,12),
+      new THREE.MeshStandardMaterial({color:0xdff3fb,transparent:true,opacity:.45,roughness:.15}));
+    tube.position.y=.17;tubeG.add(tube);
+    var fill2=new THREE.Mesh(geoCyl(.026,.023,.2,10),
+      new THREE.MeshStandardMaterial({color:tc,transparent:true,opacity:.82,roughness:.35}));
+    fill2.position.y=.11;tubeG.add(fill2);
+    tubes.push({g:tubeG,fill:fill2,baseY:.11,ph:ti*1.3});});
+  /* 生態瓶（水草＋小魚） */
+  var ecoG=new THREE.Group();ecoG.position.set(1.28,.97,-.18);labG.add(ecoG);
+  var ecoGlass=new THREE.Mesh(geoSph(.24),
+    new THREE.MeshStandardMaterial({color:0xbfe9fb,transparent:true,opacity:.3,roughness:.15}));
+  ecoGlass.scale.y=.92;ecoGlass.position.y=.24;ecoG.add(ecoGlass);
+  var ecoWater=new THREE.Mesh(geoSph(.215),
+    new THREE.MeshStandardMaterial({color:0x5ec8d8,transparent:true,opacity:.5,roughness:.25}));
+  ecoWater.scale.y=.82;ecoWater.position.y=.2;ecoG.add(ecoWater);
+  var ecoFish=new THREE.Mesh(geoSph(.055),mat(0xff9a3d,.5));
+  ecoFish.scale.set(1.7,.75,.5);ecoFish.position.set(.05,.24,.05);ecoG.add(ecoFish);
+  [-.1,0,.1].forEach(function(wx){
+    var weed=new THREE.Mesh(geoCone(.035,.3),mat(0x3e9a4a,.7));
+    weed.position.set(wx,.18,-.06);weed.rotation.z=wx*1.4;ecoG.add(weed);});
+  DETAIL.lab={g:labG,scope:scopeG,scopeLight:scopeLight,jars:jars,tubes:tubes,
+    ecoFish:ecoFish,bubbleT:0};
+  /* 前左角大盆栽（澆水會長新葉、葉子搖） */
+  var plantG=new THREE.Group();plantG.position.set(-7.35,0,-5.15);scene.add(plantG);
+  var pot=new THREE.Mesh(geoCyl(.34,.26,.52,18),mat(0xb85c38,.8));
+  pot.position.y=.26;pot.castShadow=true;plantG.add(pot);
+  var trunk=new THREE.Mesh(geoCyl(.045,.065,.85,10),mat(0x6b4a2a,.8));
+  trunk.position.y=.9;plantG.add(trunk);
+  DETAIL.classPlant=plantG;DETAIL.plantLeaves=[];
+  [[0,1.55,0,.52],[-.38,1.32,.12,.4],[.38,1.36,-.08,.42],[-.18,1.78,-.16,.38],[.22,1.82,.16,.36]]
+    .forEach(function(lp,li){
+      var leaf=new THREE.Mesh(geoSph(lp[3]),mat(li%2?0x4c9a3e:0x357a34,.85));
+      leaf.position.set(lp[0],lp[1],lp[2]);leaf.scale.y=.82;leaf.castShadow=true;
+      plantG.add(leaf);DETAIL.plantLeaves.push({m:leaf,ph:li*1.4,baseY:lp[1]});});
+  var newLeaf=new THREE.Mesh(geoCone(.09,.34),mat(0x8fe07a,.7));
+  newLeaf.position.set(.12,2.02,.05);newLeaf.rotation.z=-.35;newLeaf.scale.setScalar(.01);
+  plantG.add(newLeaf);DETAIL.plantNewLeaf=newLeaf;
   bk.build(scene,false);
 })();
 
@@ -1882,13 +2340,37 @@ function detailUpdate(dt){
   var inClass=(typeof G==='undefined'||G.zone!=='campus');
   if(inClass){
   for(i=0;i<DETAIL.fans.length;i++)DETAIL.fans[i].rotation.y+=dt*7.5;
+  var breeze=0;
+  for(i=0;i<DETAIL.windowPanes.length;i++){
+    var wp2=DETAIL.windowPanes[i];
+    wp2.openK+=((wp2.open?1:0)-wp2.openK)*Math.min(1,dt*3.2);
+    wp2.m.position.z=wp2.z+wp2.openK*.78;
+    wp2.m.material.opacity=.96-wp2.openK*.38;
+    breeze=Math.max(breeze,wp2.openK);
+  }
+  DETAIL.breeze=breeze;
   for(i=0;i<DETAIL.curtains.length;i++){
     var c=DETAIL.curtains[i];
-    c.g.rotation.x=Math.sin(t*1.15+c.ph)*.045;
-    c.g.rotation.z=Math.cos(t*.9+c.ph)*.02;
+    c.g.rotation.x=Math.sin(t*(1.15+breeze*1.6)+c.ph)*(.045+breeze*.16);
+    c.g.rotation.z=Math.cos(t*.9+c.ph)*(.02+breeze*.07);
   }
+  if(DETAIL.lab){
+    DETAIL.lab.jars.forEach(function(j){
+      j.specimen.position.y=.2+Math.sin(t*1.4+j.ph)*.018;
+      j.specimen.rotation.y+=dt*.35;});
+    DETAIL.lab.tubes.forEach(function(tb){
+      tb.fill.position.y=tb.baseY+Math.sin(t*2.2+tb.ph)*.006;});
+    if(DETAIL.lab.ecoFish){
+      DETAIL.lab.ecoFish.position.x=Math.sin(t*.9)*.1;
+      DETAIL.lab.ecoFish.position.y=.24+Math.sin(t*2.3)*.025;
+      DETAIL.lab.ecoFish.rotation.y=Math.cos(t*.9)>0?0:Math.PI;}
+  }
+  if(DETAIL.plantLeaves)DETAIL.plantLeaves.forEach(function(pl){
+    pl.m.position.y=pl.baseY+Math.sin(t*1.5+pl.ph)*(.012+breeze*.03);
+    pl.m.rotation.z=Math.sin(t*1.2+pl.ph)*(.03+breeze*.08);});
   if(DETAIL.windowTex)DETAIL.windowTex.offset.x=(t*.004)%1;
-  if(DETAIL.globe)DETAIL.globe.rotation.y+=dt*.55;
+  DETAIL.globeBoost*=Math.exp(-dt*1.4);
+  if(DETAIL.globe)DETAIL.globe.rotation.y+=dt*(.55+DETAIL.globeBoost);
   if(DETAIL.clockSec)DETAIL.clockSec.rotation.z=-t*Math.PI*2/60;
   if(DETAIL.led)DETAIL.led.visible=(Math.sin(t*4.2)>0);
   if(DETAIL.projectorCone)
@@ -2704,7 +3186,7 @@ function buildStudents(){
       slotA:(SEAT_NO[name]*2.39996)%(Math.PI*2),slotDir:SEAT_NO[name]%2?1:-1,ringR:ringR,
       moveVx:0,moveVz:0,grace:false,memeT:0,deskZ:z,
       radius:ch.radius,reactT:0,leanX:0,leanZ:0,leanTX:0,leanTZ:0,duckLean:0,duckLift:0,moodSway:0,attackT:0,baseHeadRy:ch.headRy,
-      aff:44+((hashStr(name+'_aff')%17)),mem:[],talkCd:0,talkN:0,episode:0,slowT:0,stunT:0,zhouFlyT:0,zhouBounces:0,zhouHitSet:null,
+      aff:44+((hashStr(name+'_aff')%17)),mem:[],talkCd:0,talkN:0,episode:0,slowT:0,stunT:0,attentionT:0,paperWindT:0,zhouFlyT:0,zhouBounces:0,zhouHitSet:null,
       favSpot:['library','canteen','playground','corridor'][hashStr(name+'_spot')%4],
       campusWp:null,campusWait:0,friends:[]});
   }
@@ -2734,7 +3216,7 @@ function updateBlobShadows(){
 }
 
 /* 玩家狀態（第一人稱，無身體模型）／被告／主任 */
-var P={x:0,z:-3.15,yaw:0,pitch:-.06,speed:5.15,bobT:0,moving:0,lunge:null,swingAnim:null,slamAnim:null,tapT:0,vx:0,vz:0,kx:0,kz:0,weaponPop:0,radius:.27,slowT:0,turnTo:null,turnRate:10,bufSwing:0,bufThrow:0,runK:1,bobSm:0,tiltSm:0,hammerHeld:false};
+var P={x:0,z:-3.15,yaw:0,pitch:-.06,speed:5.15,bobT:0,moving:0,lunge:null,swingAnim:null,slamAnim:null,tapT:0,vx:0,vz:0,kx:0,kz:0,weaponPop:0,radius:.27,slowT:0,turnTo:null,turnRate:10,bufSwing:0,bufThrow:0,runK:1,bobSm:0,tiltSm:0,hammerHeld:false,counterT:0};
 var dummyAccused=null;
 var accused=null, accStudent=null;
 var ACC={state:'idle',t:0,v:0,kind:'',waypoints:[],vel:{x:0,z:0},vy:0};
@@ -2902,9 +3384,42 @@ function buildArm(side){ /* side: -1 左手(畫面左) +1 右手 */
   return g;
 }
 var vmL=buildArm(-1), vmR=buildArm(1);
-/* 右手武器：學校用品十件套，每把攻擊方式都不同（mode 決定打法） */
+
+/* 葉綠體光合盾 viewmodel：左手張開的綠色葉盾（開盾時真的擋紙團） */
+var shieldVm=new THREE.Group();shieldVm.position.set(-.16,-.02,-1.02);
+shieldVm.visible=false;camera.add(shieldVm);
+var shieldMats=[];
+(function buildShieldVm(){
+  function sm(geo,color,opacity,x,y,z){
+    var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,
+      opacity:opacity,depthTest:false,side:THREE.DoubleSide}));
+    m.position.set(x||0,y||0,z||0);m.renderOrder=19;shieldVm.add(m);
+    shieldMats.push({m:m,base:opacity});return m;
+  }
+  var dome=sm(new THREE.SphereGeometry(.58,28,18,0,Math.PI*2,0,Math.PI*.58),0x57d977,.20);
+  dome.rotation.x=Math.PI/2;dome.scale.set(1,1,.42);
+  sm(new THREE.CircleGeometry(.56,36),0x2fbf71,.13,0,0,-.035);
+  [0.56,0.43,0.29].forEach(function(r,i){
+    var ring=sm(new THREE.TorusGeometry(r,i===0?.016:.009,8,44),
+      i===0?0xb6f09a:0x8fe07a,i===0?.9:.55,0,0,-.02-i*.008);});
+  /* 葉脈 */
+  for(var i=-2;i<=2;i++){
+    var vein=sm(new THREE.BoxGeometry(.014,.92-Math.abs(i)*.16,.008),0xdff7d2,.72,i*.17,0,-.045);
+    vein.rotation.z=i*.38;
+    var vein2=sm(new THREE.BoxGeometry(.78-Math.abs(i)*.12,.012,.008),0xb6f09a,.5,0,i*.19,-.045);
+    vein2.rotation.z=i*.16;
+  }
+  /* 葉綠體小點 */
+  for(var j=0;j<22;j++){
+    var a=j*2.39996,rr=.12+((j*37)%38)/100;
+    var dot=sm(new THREE.SphereGeometry(.026,10,8),j%3?0x8fe07a:0xdff7d2,.85,
+      Math.cos(a)*rr,Math.sin(a)*rr,-.055);
+    dot.scale.set(1.5,.75,.5);dot.rotation.z=a;
+  }
+})();
+/* 右手武器：學校用品十一件套，每把攻擊方式都不同（mode 決定打法） */
 var WEAPONS=[
- {id:'book',name:'課本',mode:'smash',tip:'均衡砸擊',cd:.36,strike:.15,dmg:2,bossDmg:4,crit:.25,reach:2.8,stop:1.3,splash:1.45,knock:1.4,moveMul:1},
+ {id:'book',name:'生物課本',mode:'smash',tip:'生物均衡砸',cd:.36,strike:.15,dmg:2,bossDmg:4,crit:.25,reach:2.8,stop:1.3,splash:1.45,knock:1.4,moveMul:1},
  {id:'broom',name:'掃把',mode:'sweep',tip:'大範圍橫掃',cd:.5,strike:.17,dmg:2,bossDmg:4,crit:.18,reach:3.4,stop:1.65,splash:2.1,knock:2.2,moveMul:.94},
  {id:'tri',name:'三角板',mode:'slash',tip:'快攻暴擊',cd:.24,strike:.09,dmg:2,bossDmg:3,crit:.5,reach:2.6,stop:1.15,splash:.7,knock:1.0,moveMul:1.02},
  {id:'chalkbox',name:'粉筆盒',mode:'slam',tip:'粉塵緩速',cd:.44,strike:.17,dmg:3,bossDmg:5,crit:.3,reach:2.7,stop:1.3,splash:1.8,knock:1.6,slow:1.4,moveMul:1},
@@ -2914,6 +3429,7 @@ var WEAPONS=[
  {id:'mop',name:'拖把',mode:'pull',tip:'拉近緩速',cd:.52,strike:.18,dmg:2,bossDmg:4,crit:.15,reach:3.5,stop:1.7,splash:2.0,knock:1.5,slow:2.2,moveMul:.95},
  {id:'pointer',name:'教鞭',mode:'whip',tip:'長鞭暈眩',cd:.38,strike:.11,dmg:2,bossDmg:4,crit:.3,reach:4.3,stop:2.4,splash:0,knock:.9,stun:1.1,moveMul:1},
  {id:'dict',name:'字典',mode:'mega',tip:'超重範圍砸',cd:.88,strike:.3,dmg:5,bossDmg:9,crit:.35,reach:3.0,stop:1.45,splash:2.3,knock:2.6,moveMul:.92},
+ {id:'specimen',name:'標本瓶',mode:'specimen',tip:'濺射緩速',cd:.58,strike:.16,dmg:3,bossDmg:5,crit:.28,reach:8.5,stop:0,splash:1.9,knock:1.15,slow:2.2,moveMul:1},
  /* 老師獎勵武器：打贏才解鎖（locked 欄位標來源），每把打法都不同 */
  {id:'eraser',name:'板擦',mode:'throweraser',tip:'飛擦暈眩',cd:.42,strike:.13,dmg:3,bossDmg:5,crit:.3,reach:9,stop:0,splash:0,knock:1.2,moveMul:1.02,locked:'director'},
  {id:'rope',name:'跳繩',mode:'rope',tip:'雙環全掃',cd:.58,strike:.18,dmg:3,bossDmg:6,crit:.25,reach:3.15,stop:1.5,splash:0,knock:2.4,moveMul:1,locked:'pe'},
@@ -2937,6 +3453,7 @@ var WEAPON_ICONS={
  rope:'<svg viewBox="0 0 52 44" fill="none"><ellipse cx="26" cy="23" rx="19" ry="14" fill="none" stroke="#e23b30" stroke-width="3.4"/><ellipse cx="26" cy="23" rx="12" ry="8.5" fill="none" stroke="#ffb703" stroke-width="3"/><rect x="3" y="18" width="7" height="11" rx="3" fill="#3a3f46"/><rect x="42" y="18" width="7" height="11" rx="3" fill="#3a3f46"/></svg>',
  cross:'<svg viewBox="0 0 52 44" fill="none"><path d="M22 3 L30 3 L30 14 L43 14 L43 22 L30 22 L30 41 L22 41 L22 22 L9 22 L9 14 L22 14 Z" fill="#ffd75e" stroke="#b8860b" stroke-width="2"/></svg>',
  stamp:'<svg viewBox="0 0 52 44" fill="none"><rect x="20" y="3" width="12" height="13" rx="5" fill="#8a3b2e"/><rect x="14" y="15" width="24" height="8" rx="2" fill="#a8231c"/><rect x="9" y="25" width="34" height="14" rx="3" fill="none" stroke="#e23b30" stroke-width="3"/><text x="26" y="37" font-size="11" font-weight="900" text-anchor="middle" fill="#e23b30">核准</text></svg>',
+ specimen:'<svg viewBox="0 0 52 44" fill="none"><rect x="17" y="4" width="18" height="7" rx="2" fill="#b3271e"/><path d="M18 11 L18 36 C18 40 21 42 26 42 C31 42 34 40 34 36 L34 11 Z" fill="rgba(159,216,200,.55)" stroke="#7ec8b8" stroke-width="2"/><path d="M26 34 C20 28 20 20 26 15 C32 20 32 28 26 34 Z" fill="#3aa653"/><path d="M26 17 L26 32" stroke="#dff7d2" stroke-width="2"/><circle cx="22" cy="24" r="2" fill="#dff7d2" opacity=".8"/><circle cx="30" cy="29" r="1.6" fill="#dff7d2" opacity=".8"/></svg>',
  zhou:'<svg viewBox="0 0 52 44" fill="none"><circle cx="24" cy="25" r="14" fill="#f0c8a0"/><path d="M10 21 L13 8 L19 15 L24 5 L29 15 L35 8 L38 21 C32 14 16 14 10 21 Z" fill="#141414"/><circle cx="18.5" cy="25" r="4.6" fill="none" stroke="#22262e" stroke-width="2"/><circle cx="29.5" cy="25" r="4.6" fill="none" stroke="#22262e" stroke-width="2"/><path d="M23.1 25 L24.9 25" stroke="#22262e" stroke-width="2"/><path d="M20 34 C22 36 26 36 28 34" stroke="#8a4a2e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="42" cy="34" r="9" fill="#ffb703"/><text x="42" y="38.5" font-size="10" font-weight="900" text-anchor="middle" fill="#1c1e24">67</text></svg>'
 };
 var vmWeaponGroups=[];
@@ -3015,6 +3532,15 @@ var vmWeaponGroups=[];
   var dpages=vmMesh(new THREE.BoxGeometry(.315,.415,.135),0xf7efda,.012,.34,-.004,dict,.85); dpages.rotation.z=.08;
   var dlabel=vmMesh(new THREE.BoxGeometry(.19,.13,.14),0xf2e6c8,-.03,.42,-.006,dict,.7); dlabel.rotation.z=.08;
   vmMesh(new THREE.CylinderGeometry(.019,.021,.15,10),0x8a5a30,0,.08,0,dict,.6);
+  /* 標本瓶（生物老師武器） */
+  var specimen=new THREE.Group(); vmR.add(specimen);
+  var specGlass=vmMesh(new THREE.CylinderGeometry(.105,.115,.34,18),0x9fd8c8,0,.34,0,specimen,.18);
+  specGlass.material.transparent=true;specGlass.material.opacity=.5;
+  var specLeaf=vmMesh(new THREE.SphereGeometry(.075,16,12),0x3aa653,0,.31,0,specimen,.6);
+  specLeaf.scale.set(1,1.45,.55);specLeaf.rotation.z=.25;
+  vmMesh(new THREE.CylinderGeometry(.012,.012,.2,8),0xdff7d2,0,.31,.045,specimen,.6);
+  vmMesh(new THREE.CylinderGeometry(.12,.12,.065,18),0xb3271e,0,.545,0,specimen,.5);
+  vmMesh(new THREE.CylinderGeometry(.016,.018,.14,10),0x8a5a30,0,.10,0,specimen,.6);
   /* 板擦（主任獎勵） */
   var eraser=new THREE.Group(); vmR.add(eraser);
   vmMesh(new THREE.BoxGeometry(.30,.09,.17),0x8a6238,0,.32,0,eraser,.6);
@@ -3039,7 +3565,7 @@ var vmWeaponGroups=[];
   vmMesh(new THREE.BoxGeometry(.30,.10,.30),0xa8231c,0,.38,0,stamp,.55);
   vmMesh(new THREE.BoxGeometry(.34,.06,.34),0xe23b30,0,.31,0,stamp,.7);
   vmMesh(new THREE.CylinderGeometry(.018,.02,.16,10),0x8a5a30,0,.14,0,stamp,.6);
-  vmWeaponGroups=[book,broom,tri,cbox,ruler,compass,ball,mop,pointer,dict,eraser,rope,cross,stamp];
+  vmWeaponGroups=[book,broom,tri,cbox,ruler,compass,ball,mop,pointer,dict,specimen,eraser,rope,cross,stamp];
 })();
 var weaponCells=[],zhouCell=null;
 function refreshAttackLabel(){
@@ -3455,6 +3981,7 @@ var FX_PALETTE={
   mop:     {main:0x2e8bff,alt:0xa9d6ff,deep:0x155fb8,soft:0xc4e2ff},
   pointer: {main:0xff3d8a,alt:0xffa8c8,deep:0xc2185b,soft:0xffc7dc},
   dict:    {main:0x4a5fe0,alt:0xaab6ff,deep:0x27338f,soft:0xc9d1ff,paper:[0xffffff,0xdbe0ff,0xb3bfff]},
+  specimen:{main:0x2fbf71,alt:0xa9f0c5,deep:0x147a44,soft:0xc9f2d8},
   eraser:  {main:0x9aa3ad,alt:0xe6eaee,deep:0x565d66,soft:0xd6dbe0},
   rope:    {main:0xe8262d,alt:0xffb703,deep:0x9c1218,soft:0xffb3a7},
   cross:   {main:0xffc400,alt:0xffe98a,deep:0xd9930d,soft:0xfff0b3},
@@ -3595,6 +4122,19 @@ function weaponFx(id,x,y,z,crit,whiff){
       spawnDust(x,Math.max(.35,y-.6),z,crit?13:10,1.8,pal.soft);
       groundRing(x,z,true,pal.main);spawnRing(x,y,z,crit?1.7:1.35,.8,false,pal.main);
       spawnStar(x,y,z,true,pal.alt);}
+  }else if(id==='specimen'){ /* 標本瓶：玻璃碎片＋綠色泡泡＋葉片 */
+    for(i=0;i<N(18);i++){a=rnd(0,6.28);sp=rnd(1.4,3.4);
+      spawnP('tetra',x,y,z,Math.cos(a)*sp,rnd(.6,2.8),Math.sin(a)*sp,
+        {grav:4.2,drag:.8,life:.55,noLook:true,bounce:.4,colors:[0xbfe9fb,0xffffff,pal.alt]});}
+    for(i=0;i<N(24);i++){a=rnd(0,6.28);sp=rnd(.4,1.7);
+      spawnP('drop',x+rnd(-.22,.22),y+rnd(-.18,.22),z+rnd(-.22,.22),
+        Math.cos(a)*sp,rnd(1.0,2.8),Math.sin(a)*sp,
+        {grav:-1.1,drag:1.7,flutter:2.2,life:1.05,sc:rnd(.9,1.6),bounce:.1,colors:[pal.main,pal.alt,0xffffff]});}
+    for(i=0;i<N(9);i++){a=rnd(0,6.28);sp=rnd(.7,1.9);
+      spawnP('paper',x,y+.08,z,Math.cos(a)*sp,rnd(1.2,2.5),Math.sin(a)*sp,
+        {grav:2.0,drag:2.1,flutter:8,life:1.1,noLook:true,bounce:.05,colors:[0xb6f09a,0x8fe07a,0xdff7d2]});}
+    if(!whiff){spawnRing(x,y,z,crit?1.8:1.45,.8,false,pal.main);
+      groundRing(x,z,true,pal.main);spawnStar(x,y,z,crit,pal.alt);}
   }else if(id==='eraser'){ /* 板擦：白粉塵爆開＋木屑 */
     for(i=0;i<N(26);i++){a=rnd(0,6.28);sp=rnd(.4,2.0);
       spawnP('chalk',x+rnd(-.16,.16),y+rnd(-.12,.2),z+rnd(-.16,.16),
@@ -3776,6 +4316,23 @@ function throwProj(from,to,kind,dmg){
   if(kind==='book'){m=box(.34,.07,.46,pick([0xd65a4e,0x4e7ad6,0x53a65a,0xe0a83d]),from.x,from.y,from.z);}
   else if(kind==='eraser'){m=box(.3,.12,.16,0x5a4632,from.x,from.y,from.z);}
   else if(kind==='ball'){m=sph(.24,0xe07a2e,from.x,from.y,from.z);}
+  else if(kind==='paperball'){
+    m=new THREE.Mesh(new THREE.IcosahedronGeometry(.13,0),
+      new THREE.MeshStandardMaterial({color:0xf7efda,roughness:.95,flatShading:true}));
+    m.position.set(from.x,from.y,from.z);m.castShadow=true;scene.add(m);
+    var seam=new THREE.Mesh(new THREE.TorusGeometry(.115,.012,6,18),mat(0xd8cdb4,.9));
+    seam.rotation.set(.7,.4,.2);m.add(seam);
+  }
+  else if(kind==='specimen'){
+    m=new THREE.Group();m.position.set(from.x,from.y,from.z);scene.add(m);
+    var jar=new THREE.Mesh(new THREE.CylinderGeometry(.13,.14,.4,16),
+      new THREE.MeshStandardMaterial({color:0xbfe9fb,transparent:true,opacity:.42,roughness:.15}));
+    jar.castShadow=true;m.add(jar);
+    var inner=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),mat(0x3aa653,.6));
+    inner.scale.set(1,1.25,.6);inner.position.y=-.03;m.add(inner);
+    var lid2=new THREE.Mesh(new THREE.CylinderGeometry(.145,.145,.07,16),mat(0xb3271e,.5));
+    lid2.position.y=.23;m.add(lid2);
+  }
   else{m=sph(.11,kind==='chalk'?0xffffff:0xf2ead2,from.x,from.y,from.z);}
   var dx=to.x-from.x,dz=to.z-from.z,dist=Math.hypot(dx,dz),T=clamp(dist/8,.32,1.05);
   var pr={m:m,kind:kind,dmg:dmg,t:0,T:T,from:{x:from.x,y:from.y,z:from.z},to:{x:to.x,y:to.y,z:to.z},spin:kind==='ball'?15:rnd(6,12),target:null,arc:.9};
@@ -3852,44 +4409,70 @@ function hud(){
 
 /* ============ 開庭 / 判決 ============ */
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=(Math.random()*(i+1))|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function setCaseCard(label,c){
+  $('defName').textContent=label;
+  $('crime').textContent=c?c.crime:'';
+  $('plea').textContent=c?c.plea:'';
+  var ev=$('evidence');
+  if(c&&c.ev){ev.textContent=c.ev+(c.record>=2?'（累犯：已判過 '+c.record+' 次，處分加重）':'');
+    ev.style.display='block';}
+  else ev.style.display='none';
+}
 function nextCase(){
   if(G.caseIdx>=G.caseOrder.length){G.caseOrder=shuffle(CASES.map(function(_,i){return i;}));G.caseIdx=0;}
-  var c=CASES[G.caseOrder[G.caseIdx++]];
+  var eligible=students.filter(function(st){
+    return st.state==='sit'&&st.name!=='李承祐'&&st.hp>0;});
+  /* 連鎖案件優先：判太輕引發的後續（學著作弊、吵架升級…）先開庭 */
+  while(G.forcedCases.length){
+    var fc=G.forcedCases.shift();
+    var fst=fc.name?eligible.filter(function(x){return x.name===fc.name;})[0]:null;
+    if(fc.name&&!fst)continue;               /* 指定被告不在座位就跳過 */
+    if(!fst){var freshF=eligible.filter(function(x){return x.name!==G.lastDefName;});
+      fst=pick(freshF.length?freshF:eligible);}
+    if(fst){openCase(fst,fc.caseObj);return;}
+  }
   /* 湯毓婷缺席案件 */
   if(G.tangAbsent&&tangStudent&&!G.tangCaseDone&&G.judged>=1&&Math.random()<.7){
     G.tangCaseDone=true;
+    var pleas=['全班：「她還沒到啦，老師！」','全班：「10號的座位又是空的…」',
+      '全班：「她昨天說今天一定會來！」','全班：「老師，要不要打電話叫她起床？」'];
     cur={name:'湯毓婷',crime:'又沒來上課，10號湯毓婷本學期缺席第 '+tangAbsenceCount+' 次',
-         plea:'全班：「她還沒到啦，老師！」',ideal:100,absentCase:true};
+         plea:pick(pleas),ideal:100,tag:'late',ev:'證據：10號座位空著，書包也不在',
+         react:{fair:'',harsh:'',lenient:''},absentCase:true,record:0};
     accStudent=null;accused=dummyAccused;dummyAccused.g.visible=false;ACC.state='idle';
-    G.penalty=2;
-    $('defName').textContent='10號 湯毓婷';$('crime').textContent=cur.crime;$('plea').textContent=cur.plea;
-    hud();return;
+    G.penalty=2; setCaseCard('10號 湯毓婷',cur); hud();return;
   }
-  var eligible=students.filter(function(st){
-    return st.state==='sit'&&st.name!=='李承祐'&&st.hp>0;});
   var fresh=eligible.filter(function(st){return st.name!==G.lastDefName;});
   if(fresh.length)eligible=fresh;
   if(!eligible.length){
     cur=null;
     $('defName').textContent='全班'; $('crime').textContent='全判完了';
-    $('plea').textContent='按結束下課';
+    $('plea').textContent='按結束下課'; $('evidence').style.display='none';
     hud(); return;
   }
   var st=pick(eligible);
+  var c=CASES[G.caseOrder[G.caseIdx++]];
+  if(st.name==='周川勝'&&Math.random()<.8)c=pick(ZHOU_CASES);
+  else if(st.name==='湯毓婷'&&Math.random()<.8)c=pick(TANG_CASES);
+  openCase(st,c);
+}
+function openCase(st,c){
   G.lastDefName=st.name;
-  cur={name:st.name,crime:c[0],plea:c[1],ideal:c[2]};
-  if(st.name==='周川勝'&&Math.random()<.75){
-    cur.crime='站在桌上做 67 手勢，全班跟著喊';cur.plea='「67！67！老師你也一起啊！」';cur.ideal=150;
-  }else if(st.name==='湯毓婷'){
-    cur.crime='遲到進教室，還先跟全班打招呼';cur.plea='「老師早安！我有帶早餐…」';cur.ideal=100;
+  var ideal=c.ideal,record=st.record||0;
+  /* 累犯加重：判過 2 次以上，同樣的事處分升一級（冤案不加重） */
+  if(record>=2&&ideal>0&&ideal<999){
+    var lv=idealLevel(ideal);
+    if(lv>=1&&lv<4)ideal=[0,100,250,400,999][lv+1];
   }
+  cur={name:st.name,crime:c.crime,plea:c.plea,ideal:ideal,tag:c.tag,ev:c.ev,
+       react:c.react,record:record};
   G.penalty=2;
   accStudent=st; accused=st.ch;
   st.state='away'; st.nav=null; st.duckT=0; st.grace=true;
   st.ch.g.visible=true; st.ch.body.rotation.set(0,0,0); setMouth(st.ch,0);
   ACC.state='enter'; ACC.t=0; ACC.vel.x=ACC.vel.z=0; ACC.vy=0;
   ACC.waypoints=pathToPodium(st);
-  $('defName').textContent=cur.name; $('crime').textContent=cur.crime; $('plea').textContent=cur.plea;
+  setCaseCard(cur.name,cur);
   hud();
 }
 function moodAdd(d){
@@ -3906,7 +4489,7 @@ var REACT_LINES={
 };
 /* 每個人遇到事情反應不同：前衝／後退／閃躲／起鬨／害怕／冷靜 */
 function reactStudent(s,trigger,fromX,fromZ,power,silent){
-  if(s.state==='ko'||s.state==='gone'||s.state==='away'||s.state==='absent'||s.state==='meme'||s.state==='carried'||s.state==='zhouFly')return;
+  if(s.state==='ko'||s.state==='gone'||s.state==='away'||s.state==='absent'||s.state==='meme'||s.state==='carried'||s.state==='zhouFly'||s.state==='escort')return;
   var p=s.ch.g.position;
   var dx=p.x-fromX,dz=p.z-fromZ,L=Math.hypot(dx,dz)||1;
   var ax=dx/L,az=dz/L;                       /* 遠離來源方向 */
@@ -3966,6 +4549,68 @@ function classReact(kind,level){
   }
   if(kind==='fair')sCheer(); else sBoo();
 }
+/* 判決連鎖：被告反應＋依類別引發後續（太輕會出事、公正有回報、太重全班反彈） */
+function applyVerdictChain(c,kind,v,st){
+  if(!c)return;
+  var tag=c.tag||'misc';
+  var line=(c.react&&c.react[kind])||(TAG_REACT[tag]&&TAG_REACT[tag][kind])||'';
+  if(line&&st){
+    var p=st.ch.g.position,px=p.x,pz=p.z;
+    setTimeout(function(){if(!G.over)pop(line,px,2.15,pz,kind==='harsh'?'boo':'cheer');},750);
+  }
+  function later(sec,fn){schedulePending(sec,function(){if(!G.over&&!G.brawl)fn();});}
+  if(tag==='phone'&&kind==='lenient'){
+    later(16,function(){pop('手機又響了！',0,2.3,-3,'boo');
+      if(!G.task)startTask('phone');else moodAdd(4);});
+  }else if(tag==='phone'&&kind==='fair'){trustAdd(1);}
+  else if(tag==='food'&&kind==='lenient'){
+    later(6,function(){moodAdd(-5);trustAdd(2);pop('全班分著吃，氣氛變好了',0,2.3,-3,'cheer');});
+  }else if(tag==='food'&&kind==='harsh'){later(4,function(){moodAdd(4);pop('好香…好想吃',0,2.3,-3,'boo');});}
+  else if(tag==='cheat'&&kind==='lenient'){
+    G.forcedCases.push({name:null,caseObj:C('學同學作弊，答案全抄隔壁的',
+      '「他抄都沒事，我抄為什麼不行？」',300,'cheat','證據：兩張考卷連錯的都一模一樣')});
+    later(5,function(){pop('有人學著作弊了…',0,2.3,-3,'boo');});
+  }else if(tag==='cheat'&&kind==='fair'){pointsAdd(8);
+    later(5,function(){pop('檢舉的同學鬆了一口氣',0,2.3,-3,'cheer');trustAdd(2);});}
+  else if(tag==='fight'&&kind==='lenient'){
+    G.forcedCases.push({name:st?st.name:null,caseObj:C('吵架升級，把同學的椅子推倒',
+      '「老師上次也沒怎樣啊！」',300,'fight','證據：椅子倒在地上，同學站在旁邊哭')});
+  }else if(tag==='fight'&&kind==='fair'){trustAdd(3);
+    later(6,function(){moodAdd(-5);pop('兩個人握手和好了',0,2.3,-3,'cheer');});}
+  else if(tag==='contraband'&&kind==='lenient'){
+    later(20,function(){actCard('','主任巡堂');moodAdd(8);trustAdd(-3);
+      pop('主任發現違禁品了！',0,2.3,-3,'boo');});
+  }else if(tag==='contraband'&&kind==='fair'){pointsAdd(5);
+    later(4,function(){pop('違禁品沒收，教室安全了',0,2.3,-3,'cheer');});}
+  else if(tag==='good'&&kind==='harsh'){trustAdd(-6);
+    later(4,function(){moodAdd(8);pop('全班替他喊冤！',0,2.3,-3,'boo');});}
+  else if(tag==='good'&&kind==='fair'){trustAdd(5);pointsAdd(10);
+    if(st)affAdd(st,6,'做好事被艾陵老師肯定');}
+  else if(tag==='sleep'&&kind==='lenient'){
+    later(7,function(){moodAdd(3);pop('打呼聲傳染，隔壁也睡著了',0,2.3,-3,'boo');
+      students.forEach(function(x){if(x.state==='sit'&&Math.random()<.3)x.duckT=1;});});
+  }else if(tag==='note'&&kind==='lenient'){
+    later(6,function(){moodAdd(-4);pop('紙條內容被全班知道了，笑成一團',0,2.3,-3,'cheer');});
+  }else if(tag==='meme'&&kind==='lenient'){
+    later(8,function(){start67();});
+  }else if(tag==='meme'&&kind==='harsh'){
+    later(4,function(){moodAdd(6);pop('全班小聲喊：67…67…',0,2.3,-3,'boo');});
+  }else if(tag==='homework'&&kind==='lenient'&&Math.random()<.6){
+    G.forcedCases.push({name:null,caseObj:C('學同學不寫作業，作業本一片空白',
+      '「他沒寫都沒事欸。」',150,'homework','證據：作業本比臉還乾淨')});
+  }else if(tag==='prank'&&kind==='lenient'&&Math.random()<.55){
+    G.forcedCases.push({name:st?st.name:null,caseObj:C('惡作劇升級，把教室門把塗滿膠水',
+      '「上次老師都笑了，這次應該也行吧？」',300,'prank','證據：門把黏到打不開，他手上還有膠水')});
+  }else if(tag==='late'&&kind==='lenient'&&Math.random()<.5){
+    G.forcedCases.push({name:st?st.name:null,caseObj:C('又遲到，這次理由是「夢到放假」',
+      '「夢裡真的放假啊，老師。」',100,'late','證據：他進教室時還穿著睡衣外套')});
+  }else if(tag==='respect'&&kind==='harsh'){trustAdd(-4);}
+  else if(tag==='respect'&&kind==='fair'){trustAdd(3);}
+  else if(tag==='property'&&kind==='fair'){trustAdd(2);
+    later(5,function(){pop('他答應負責修好／賠錢',0,2.3,-3,'cheer');});}
+  else if(tag==='property'&&kind==='lenient'){later(9,function(){moodAdd(5);
+    pop('東西又壞了，沒人承認…',0,2.3,-3,'boo');});}
+}
 function judge(v){ /* v = 處分等級 0無罪 1警告 2小過 3大過 4退學 */
   tutAdvance('judge');
   if(G.busy||!cur||G.over)return;
@@ -4013,6 +4658,8 @@ function judge(v){ /* v = 處分等級 0無罪 1警告 2小過 3大過 4退學 *
     if(G.harshStreak>=2){G.harshStreak=0;moodAdd(6);
       pop('全班抗議！',0,2.3,-3,'boo');}}
   else{G.fairStreak=0;G.harshStreak=0;}
+  if(accStudent&&v>0)accStudent.record=(accStudent.record||0)+1;
+  applyVerdictChain(cur,kind,v,accStudent);
   if(cur.absentCase)G.tangArriveAt=G.judged; /* 判完她就到了 */
   setTimeout(function(){moodAdd(delta);},450);
   setTimeout(function(){
@@ -4028,7 +4675,7 @@ function judge(v){ /* v = 處分等級 0無罪 1警告 2小過 3大過 4退學 *
   setTimeout(function(){
     G.busy=false;
     if(!G.over&&!G.brawl)afterJudge();
-    else if(!G.over){cur=null;$('crime').textContent='全班暴動中';$('plea').textContent='';}
+    else if(!G.over){cur=null;$('crime').textContent='全班暴動中';$('plea').textContent='';$('evidence').style.display='none';}
     hud();
   },2300);
   hud();
@@ -4104,13 +4751,13 @@ function startBrawl(){
   actCard('','全班暴動'); sAlarm(); music('brawl'); buzz([60,50,60]);
   $('hpBox').style.display='block';
   if(G.task){clearMarkers();G.task=null;}
-  G.dismissal=false; hideChoice();
+  G.dismissal=false; hideChoice(); hideCat();
   if(accStudent){ /* 被告也加入暴動，照樣要打倒 */
     accStudent.state='stand'; accStudent.nav=null; accStudent.grace=true;
     accStudent=null; cur=null; ACC.state='idle';
   }
   students.forEach(function(s){
-    if(s.state==='sit'||s.state==='returning'||s.state==='leaving'||s.state==='lineup'){
+    if(s.state==='sit'||s.state==='returning'||s.state==='leaving'||s.state==='lineup'||s.state==='escort'){
       s.state='stand';s.nav=null;s.grace=true;}
     else if(s.state==='meme'){ /* 67 跳下桌加入暴動 */
       s.state='stand';s.grace=true;var mp=s.ch.g.position;mp.y=.86;
@@ -4183,6 +4830,209 @@ function hurtPlayer(dmg,knockX,knockZ){
   if(G.hp<=0){G.hp=0;endGame(false,G.boss?('艾陵老師倒在'+BOSS.name+'面前。'):'艾陵老師被全班推翻了。');}
 }
 
+/* ============ 紙團攻擊／葉綠體光合盾／反擊 ============
+   學生先舉手預警再丟；按住開盾（要面向紙團）真的撞盾彈開；
+   紙團飛近時按反擊／攻擊，把紙團打回丟的人身上。 */
+function playerCenter(){
+  return G.walk?{x:P.x,y:1.45,z:P.z}:{x:0,y:1.82,z:-5.55};
+}
+function playerFacing(){
+  return G.walk?{x:Math.sin(P.yaw),z:Math.cos(P.yaw)}:{x:0,z:1};
+}
+function hostilePapers(){
+  return projs.filter(function(pr){return pr.hostilePaper&&!pr.bounced&&!pr.countered;});
+}
+function paperCounterTarget(){
+  var c=playerCenter(),best=null,bd=1e9;
+  hostilePapers().forEach(function(pr){
+    var mp=pr.m.position,d=Math.hypot(mp.x-c.x,mp.z-c.z);
+    var remain=pr.T-pr.t;
+    if(d<3.35&&d>.55&&remain<.66&&d<bd){bd=d;best=pr;}
+  });
+  return best;
+}
+function setShield(on){
+  if(on){
+    if(G.mode!=='play'||G.over||G.paused)return false;
+    if(G.shieldEnergy<=7){
+      if(!G.shieldWarnAt||G.time-G.shieldWarnAt>1.2){G.shieldWarnAt=G.time;
+        pop('光合盾能量不足，等一下',playerCenter().x,2.3,playerCenter().z,'boo');
+        tone(220,.14,'square',.07,160);}
+      return false;
+    }
+    if(!G.shieldOn){G.shieldOn=true;G.shieldFlash=Math.max(G.shieldFlash,.35);
+      tone(620,.22,'triangle',.09,1240);noise(.12,.08,3200);buzz(14);}
+  }else G.shieldOn=false;
+  return G.shieldOn;
+}
+function updateShield(dt){
+  if(G.shieldHold&&G.shieldEnergy>7&&G.mode==='play'&&!G.over&&!G.paused)setShield(true);
+  if(G.shieldOn){
+    G.shieldEnergy=Math.max(0,G.shieldEnergy-dt*34);
+    if(G.shieldEnergy<=0){G.shieldOn=false;G.shieldHold=false;
+      pop('光合盾能量耗盡！',playerCenter().x,2.3,playerCenter().z,'boo');
+      tone(520,.25,'triangle',.1,180);buzz(35);}
+  }else{
+    G.shieldEnergy=Math.min(100,G.shieldEnergy+dt*(G.shieldHold?7:17));
+  }
+  G.shieldFlash=Math.max(0,G.shieldFlash-dt*2.6);
+  /* 盾的視覺：張開／呼吸／被打中閃光擴散 */
+  var target=G.shieldOn?1:0;
+  shieldVm.visible=G.shieldOn||shieldVm.scale.x>.08;
+  var cur=shieldVm.scale.x+(target-shieldVm.scale.x)*Math.min(1,dt*(G.shieldOn?13:9));
+  var pulse=1+Math.sin(G.time*5.2)*.018+G.shieldFlash*.16;
+  shieldVm.scale.set(Math.max(.01,cur*pulse),Math.max(.01,cur*pulse),1);
+  shieldVm.rotation.z=Math.sin(G.time*1.7)*.035;
+  shieldVm.position.x=lerp(shieldVm.position.x,G.walk?-.16:0,Math.min(1,dt*8));
+  shieldMats.forEach(function(sm){
+    sm.m.material.opacity=sm.base*(.35+.65*cur)*(1+G.shieldFlash*1.5);});
+  /* 按鈕狀態 */
+  var btn=$('shieldBtn');
+  btn.style.setProperty('--en',(G.shieldEnergy/100).toFixed(3));
+  btn.classList.toggle('on',G.shieldOn);
+  btn.classList.toggle('low',G.shieldEnergy<24&&!G.shieldOn);
+  var tx=btn.querySelector('.tx');
+  var label=G.shieldOn?'盾中':'開盾';
+  if(tx&&tx.textContent!==label)tx.textContent=label;
+  var cbtn=$('counterBtn'),ready=!!paperCounterTarget(),waiting=hostilePapers().length>0;
+  cbtn.classList.toggle('ready',ready&&G.mode==='play'&&!G.over);
+  cbtn.classList.toggle('wait',!ready&&waiting&&G.mode==='play'&&!G.over);
+}
+function counterPaper(){
+  if(G.mode!=='play'||G.over||G.paused)return false;
+  var pr=paperCounterTarget();
+  if(!pr)return false;
+  var src=pr.source,c=playerCenter();
+  pr.countered=true;pr.hostilePaper=false;pr.atCamera=false;
+  pr.friendlyCounter=true;pr.counterTarget=src;pr.dmg=2;
+  pr.from={x:pr.m.position.x,y:pr.m.position.y,z:pr.m.position.z};
+  var sp=src&&src.ch?src.ch.g.position:{x:pr.from.x,y:1.3,z:pr.from.z+3};
+  pr.to={x:sp.x,y:1.32,z:sp.z};
+  pr.t=0;pr.T=clamp(Math.hypot(pr.to.x-pr.from.x,pr.to.z-pr.from.z)/9.5,.3,.85);
+  pr.arc=.42;pr.spin=19;pr.target=null;
+  P.counterT=.34;P.tapT=.3;
+  if(G.walk&&src)faceToward(Math.atan2(sp.x-P.x,sp.z-P.z),13);
+  G.shake=Math.max(G.shake,.22);G.fovKick=Math.max(G.fovKick,3.5);
+  sWhoosh(.7);tone(980,.16,'triangle',.12,1560);buzz([18,24,30]);
+  burst(pr.from.x,pr.from.y,pr.from.z,0xb6f09a,16,2.2,2.0,.04);
+  spawnRing(pr.from.x,pr.from.y,pr.from.z,1.05,.85,false,0x8fe07a);
+  pop('反擊！紙團打回去',c.x,2.35,c.z,'cheer');
+  addCombo();
+  return true;
+}
+function blockProjectile(pr){
+  /* 紙團／板擦／課本撞上光合盾：真的彈開到旁邊落地 */
+  var c=playerCenter(),mp=pr.m.position;
+  var side=(mp.x>=c.x?1:-1)*(Math.random()<.5?1:-1);
+  var wasPaper=!!pr.hostilePaper;
+  pr.bounced=true;pr.hostilePaper=false;pr.atCamera=false;pr.dmg=0;pr.target=null;
+  pr.from={x:mp.x,y:mp.y,z:mp.z};
+  pr.to={x:c.x+side*rnd(1.6,2.6),y:.18,z:c.z+rnd(-.4,1.5)};
+  pr.t=0;pr.T=.58;pr.arc=.55;pr.spin=15;
+  G.shieldFlash=1;G.shieldEnergy=Math.max(0,G.shieldEnergy-(wasPaper?7:13));
+  G.shake=Math.max(G.shake,.18);buzz(24);
+  tone(1240,.2,'triangle',.13,1860);noise(.1,.16,3800);
+  burst(mp.x,mp.y,mp.z,0x8fe07a,20,2.4,2.2,.04);
+  burst(mp.x,mp.y,mp.z,0xffffff,10,1.7,1.6,.035);
+  spawnRing(mp.x,mp.y,mp.z,1.25,.9,false,0xb6f09a);
+  pop(wasPaper?'光合盾擋下紙團！':'光合盾擋下了！',c.x,2.35,c.z,'cheer');
+  if(wasPaper){
+    moodAdd(-2);pointsAdd(3);
+    if(pr.source&&pr.source.state==='sit'){
+      pr.source.duckT=.7;
+      pop(pick(['被擋下了？！','老師有盾！','哇，葉子盾！']),
+        pr.source.ch.g.position.x,2.0,pr.source.ch.g.position.z,'boo');
+    }
+  }
+}
+function paperHitPlayer(pr){
+  var c=playerCenter();
+  G.shake=Math.max(G.shake,.42);G.hurtV=Math.max(G.hurtV,.62);
+  noise(.12,.3,1500);tone(190,.16,'square',.14,80);buzz(48);
+  burst(c.x,c.y,c.z,0xf7efda,16,1.9,1.8,.04);
+  spawnDust(c.x,c.y-.2,c.z,6,.9);
+  if(G.walk)hurtPlayer(5);
+  else moodAdd(3);
+  pop('紙團砸中艾陵老師了！',c.x,2.35,c.z,'boo');
+  if(pr.source&&pr.source.state==='sit'&&Math.random()<.7)
+    pop(pick(['砸中了！','嘿嘿','老師沒擋住！']),
+      pr.source.ch.g.position.x,2.0,pr.source.ch.g.position.z,'cheer');
+  hud();
+}
+function throwPaperBall(src){
+  if(!src||!src.ch)return;
+  var p0=src.ch.g.position,c=playerCenter();
+  var lead=G.walk?{x:P.vx*.22,z:P.vz*.22}:{x:0,z:0};
+  var pr=throwProj({x:p0.x,y:1.58,z:p0.z},
+    {x:c.x+lead.x+rnd(-.14,.14),y:c.y,z:c.z+lead.z},'paperball',G.walk?5:0);
+  pr.hostilePaper=true;pr.atCamera=!G.walk;pr.source=src;
+  pr.arc=.5;pr.spin=rnd(10,15);
+  pr.T=clamp(Math.hypot(c.x-p0.x,c.z-p0.z)/7.4,.55,1.25);
+  src.paperWindT=0;
+  if(G.paperSeen<3){
+    G.paperSeen++;
+    pop('紙團來了！按住開盾，或飛近時反擊',c.x,2.55,c.z,'boo');
+  }
+}
+function updatePaperThrows(dt){
+  /* 預警中：舉手蓄力，時間到才丟 */
+  if(G.paperWind){
+    var w=G.paperWind;w.t-=dt;
+    if(w.src&&w.src.ch){
+      w.src.paperWindT=Math.max(w.src.paperWindT||0,.12);
+      w.src.ch.armR.rotation.x=-2.55+Math.sin(G.time*22)*.14;
+      w.src.ch.armR.rotation.z=-.35;
+      w.src.ch.foreR.rotation.x=-.9;
+    }
+    if(w.t<=0){var src=w.src;G.paperWind=null;throwPaperBall(src);}
+    return;
+  }
+  if(G.mode!=='play'||G.over||G.paused||G.choice||G.zone!=='class')return;
+  var active=(G.walk?(G.brawl||G.mood>=52):G.mood>=48);
+  if(G.sandbox&&G.mood<50)active=false;
+  if(!active)return;
+  if(hostilePapers().length>=(G.mood>=78?2:1))return;
+  G.paperT-=dt;
+  if(G.paperT>0)return;
+  G.paperT=G.brawl?rnd(3.4,5.6):clamp(rnd(2.2,3.4)-G.mood/130,1.45,3.2);
+  var c=playerCenter();
+  var pool=students.filter(function(st){
+    if(!st.ch.g.visible||st===accStudent)return false;
+    if(G.walk&&G.brawl){
+      if(st.state!=='stand')return false;
+      var d=Math.hypot(st.ch.g.position.x-c.x,st.ch.g.position.z-c.z);
+      return d>2.9&&d<9.5;
+    }
+    return st.state==='sit';
+  });
+  if(!pool.length)return;
+  /* 不滿高、愛起鬨的人比較會丟 */
+  pool.sort(function(a,b){
+    var wa=(a.personality==='hype'||a.personality==='rush'?2:0)+Math.random()*2;
+    var wb=(b.personality==='hype'||b.personality==='rush'?2:0)+Math.random()*2;
+    return wb-wa;});
+  var thrower=pool[0];
+  G.paperWind={src:thrower,t:.58};
+  thrower.paperWindT=.58;
+  var tp=thrower.ch.g.position;
+  pop('！',tp.x,2.15,tp.z,'boo');
+  tone(880,.12,'square',.05,1174);
+}
+$('shieldBtn').addEventListener('pointerdown',function(e){
+  e.preventDefault();e.stopPropagation();audio();
+  try{$('shieldBtn').setPointerCapture(e.pointerId);}catch(err){}
+  G.shieldHold=true;setShield(true);
+});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+  $('shieldBtn').addEventListener(ev,function(){
+    G.shieldHold=false;setShield(false);});
+});
+$('counterBtn').addEventListener('pointerdown',function(e){
+  e.preventDefault();e.stopPropagation();audio();
+  if(!counterPaper()&&hostilePapers().length)
+    pop('等紙團飛近一點再反擊',playerCenter().x,2.35,playerCenter().z,'boo');
+});
+
 /* 自動鎖敵：老師優先、視線角度加權、黏住目前目標不亂跳。
    舊版 bug：3 公尺內背後的人也鎖（鏡頭被拽去背後）、角度權重太弱
    （側邊近的同學贏過正前方老師＝鎖錯人）、老師倒下／換階段後
@@ -4253,7 +5103,7 @@ function hitStudent(s,dmg,fromX,fromZ,crit,knock,opts){
      s.state==='carried'||s.state==='zhouFly')return;
   if(s.state==='sit'||s.state==='meme')s.grace=true;
   if(s===tangStudent)G.tangAbsent=false;
-  if(s.state==='returning'||s.state==='leaving'||s.state==='sit'||s.state==='meme'||s.state==='arriving'||s.state==='lineup'||s.state==='campus'){s.state='stand';s.nav=null;}
+  if(s.state==='returning'||s.state==='leaving'||s.state==='sit'||s.state==='meme'||s.state==='arriving'||s.state==='lineup'||s.state==='campus'||s.state==='escort'){s.state='stand';s.nav=null;}
   s.hp-=dmg; s.hitT=.4;
   if(opts.slow)s.slowT=Math.max(s.slowT||0,opts.slow);
   if(opts.stun)s.stunT=Math.max(s.stunT||0,opts.stun);
@@ -4451,6 +5301,8 @@ function swingReady(){ /* 冷卻好＋不在前搖／命中段就能出下一招
 function swing(){
   if(G.mode!=='play'||G.over)return;
   audio();
+  if(counterPaper())return; /* 紙團飛近時攻擊＝反擊打回去 */
+  if(G.shieldOn)return;     /* 開盾中不能攻擊，先放開盾 */
   if(!G.walk){pressDisc(DISCS[G.penalty].id);return;}
   if(G.zhouItem&&G.zhouEquipped){P.hammerHeld=false;toggleWeaponGrid(false);throwZhou();return;} /* 選用周川勝：攻擊＝丟出去 67 爆炸 */
   if(!swingReady()){P.bufSwing=.18;return;}  /* 輸入緩衝：連打不吃招 */
@@ -4459,7 +5311,7 @@ function swing(){
   G.swingCd=w.cd;
   var lock=(w.mode==='spin'||w.mode==='rope')?null:findLock(); G.lock=lock;
   var strikeT=w.strike||.15,whooshK=0;
-  if(lock&&w.mode!=='throwball'&&w.mode!=='throweraser'){
+  if(lock&&w.mode!=='throwball'&&w.mode!=='throweraser'&&w.mode!=='specimen'){
     var dx=lock.pos.x-P.x,dz=lock.pos.z-P.z,d=Math.hypot(dx,dz)||1;
     var targetYaw=Math.atan2(dx,dz);
     var travel=Math.min(d-w.stop,LUNGE_MAX_TRAVEL);    /* 距離上限：再遠也只突進這麼多 */
@@ -4498,6 +5350,7 @@ function swing(){
   else if(w.id==='rope')noise(.22,.13,4600);
   else if(w.id==='cross')tone(660,.22,'triangle',.1,990);
   else if(w.id==='stamp')noise(.24,.16,380);
+  else if(w.id==='specimen'){tone(1900,.1,'square',.05,1200);noise(.1,.1,3600);}
   var recover=w.mode==='stamp'?.46:(w.mode==='mega'?.38:((w.mode==='spin'||w.mode==='rope')?.34:(w.mode==='cross'?.36:.3)));
   P.swingAnim={t:0,strikeT:strikeT,dur:strikeT+recover,struck:false,lock:lock,
     weapon:w,mode:w.mode,
@@ -4506,7 +5359,7 @@ function swing(){
 /* 揮擊直接掃到的家具：飛出去就消失，不連鎖、不落地（範圍依武器打法） */
 function strikeProps(crit,impactX,impactZ,hasImpact,w){
   w=w||curWeapon();
-  if(w.mode==='throwball')return {count:0,nearest:null};
+  if(w.mode==='throwball'||w.mode==='specimen')return {count:0,nearest:null};
   var fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
   var launched=0,nearest=null,nearestD=1e9;
   for(var i=0;i<flyProps.length;i++){
@@ -4598,6 +5451,18 @@ function strikeHit(lock,w){
     epr.friendly=true;epr.target=lock;epr.arc=.32;epr.spin=17;
     epr.eraserHit={dmg:dmg,bossDmg:bossDmg,crit:crit,weapon:w};
     sWeapon('eraser',crit);
+    return;
+  }
+
+  if(w.mode==='specimen'){
+    /* 標本瓶：丟出去碎裂濺射，綠色泡泡緩速一圈 */
+    var sfrom={x:P.x+fx*.45,y:1.58,z:P.z+fz*.45},sto;
+    if(lock&&lockPos(lock)){var slp=lockPos(lock);sto={x:slp.x,y:1.25,z:slp.z};}
+    else sto={x:P.x+fx*7.5,y:1.0,z:P.z+fz*7.5};
+    var spr=throwProj(sfrom,sto,'specimen',dmg);
+    spr.friendly=true;spr.target=lock;spr.arc=.78;spr.spin=11;
+    spr.specimenHit={dmg:dmg,bossDmg:bossDmg,crit:crit,weapon:w};
+    sWeapon('specimen',crit);
     return;
   }
 
@@ -4829,6 +5694,8 @@ function strikeHit(lock,w){
   }
 }
 function throwChalk(){
+  if(counterPaper())return;
+  if(G.shieldOn)return;
   if(!G.walk||G.over)return;
   if(G.zhouItem&&G.zhouEquipped){toggleWeaponGrid(false);throwZhou();return;}
   if(G.throwCd>0){P.bufThrow=.18;return;}
@@ -5067,7 +5934,7 @@ $('hammerBtn').addEventListener('pointerdown',function(e){e.preventDefault();
 ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
   $('hammerBtn').addEventListener(ev,function(){P.hammerHeld=false;});});
 addEventListener('pointerup',function(){P.hammerHeld=false;});
-addEventListener('blur',function(){P.hammerHeld=false;keys={};joy.x=joy.y=0;});
+addEventListener('blur',function(){P.hammerHeld=false;G.shieldHold=false;setShield(false);keys={};joy.x=joy.y=0;});
 $('weaponBtn').addEventListener('pointerdown',function(e){e.preventDefault();audio();
   toggleWeaponGrid(); tone(660,.09,'triangle',.08,880); buzz(10);
 });
@@ -5172,13 +6039,18 @@ addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true;
   if(e.key>='1'&&e.key<='9'){audio();switchWeapon(+e.key-1,true);}
   if(e.key==='0'){audio();switchWeapon(9,true);}
   if(e.key.toLowerCase()==='q')$('quietBtn').dispatchEvent(new Event('pointerdown'));
+  if(e.key.toLowerCase()==='f'&&!e.repeat){audio();G.shieldHold=true;setShield(true);}
+  if(e.key.toLowerCase()==='r'){audio();counterPaper();}
 });
-addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
+addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;
+  if(e.key.toLowerCase()==='f'){G.shieldHold=false;setShield(false);}});
 
 /* ============ 結束 / 開始 ============ */
 function endGame(win,note){
   if(G.over)return; G.over=true; G.mode='over'; music(''); hideChoice(); hud();
   $('interactBtn').style.display='none'; $('zhouBtn').style.display='none'; toggleWeaponGrid(false);
+  G.shieldHold=false;setShield(false);G.paperWind=null;
+  $('counterBtn').classList.remove('ready','wait');
   var title;
   if(win&&note&&note.indexOf('學期結局')===0)
     title=(G.trust>=75&&G.semesterAvgAff>=62)?'傳說班導艾陵':
@@ -5208,6 +6080,11 @@ function resetGame(keep){
   G.stage='class';G.stageT=0;G.koAtBoss=0;G.zhouItem=false;G.zhouEquipped=false;G.unlocked={};
   G.over=false;G.paused=false;G.quietCd=0;G.chalkT=3;G.hurtCd=0;G.combo=0;G.comboT=0;
   G.hitstop=0;G.slowmo=0;G.shake=0;G.fovKick=0;G.lock=null;
+  G.shieldOn=false;G.shieldHold=false;G.shieldEnergy=100;G.shieldFlash=0;
+  G.paperT=2.8;G.paperWind=null;P.counterT=0;
+  BOARD.lesson=-1;BOARD.progress=0;BOARD.mode='title';BOARD.answer='';BOARD.anim=null;
+  BOARD.handT=0;BOARD.knockCd=0;BOARD.stats={write:0,draw:0,knock:0,erase:0,quiz:0};
+  drawBoard();
   P.lunge=null;P.turnTo=null;P.bufSwing=0;P.bufThrow=0;P.hammerHeld=false;P.runK=1;
   if(!keep){G.trust=50;G.points=0;G.tasksDone=0;G.day=1;G.fairTotal=0;
     G.items={snack:1};G.hidden={};G.chests={};
@@ -5216,6 +6093,7 @@ function resetGame(keep){
   G.zone='class';G.clock=480;G.periodName='早自習';
   G.task=null;G.taskQueue=[];G.choice=false;
   G.awaitingCase=false;G.pending=[];G.fairStreak=0;G.harshStreak=0;G.leaveLatch=false;
+  G.forcedCases=[];hideCat();
   G.eventT=rnd(24,36);G.memeT=rnd(12,20);G.dimT=0;G.quakeT=0;G.dismissal=false;
   G.phaseLabel='早自習';G.tangCaseDone=false;G.tangArriveAt=2+((Math.random()*3)|0);
   genDaySchedule();
@@ -5223,11 +6101,11 @@ function resetGame(keep){
   G.caseOrder=shuffle(CASES.map(function(_,i){return i;}));
   students.forEach(function(s){
     s.hp=s.maxHp;s.state='sit';s.nav=null;s.vel.x=s.vel.z=0;s.vy=0;s.spinV=0;s.hitT=0;s.duckT=0;
-    s.reactT=0;s.leanX=0;s.leanZ=0;s.leanTX=0;s.leanTZ=0;s.duckLean=0;s.duckLift=0;s.moodSway=0;s.attackT=0;
+    s.reactT=0;s.leanX=0;s.leanZ=0;s.leanTX=0;s.leanTZ=0;s.duckLean=0;s.duckLift=0;s.moodSway=0;s.attackT=0;s.attentionT=0;s.paperWindT=0;
     s.moveVx=0;s.moveVz=0;s.slowT=0;s.stunT=0;s.zhouFlyT=0;s.zhouBounces=0;s.zhouHitSet=null;s.zhouCdT=0;
     s.ch.headRy=s.baseHeadRy; if(s.ch.poseCur){s.ch.poseCur=null;s.ch.poseVel=null;}
     s.grace=false;s.memeT=0;s.talkCd=0;s.wall=null;s.heavyT=0;s.stuckT=0;
-    if(!keep){s.aff=44+((hashStr(s.name+'_aff')%17));s.mem=[];s.talkN=0;s.episode=0;}
+    if(!keep){s.aff=44+((hashStr(s.name+'_aff')%17));s.mem=[];s.talkN=0;s.episode=0;s.record=0;}
     s.ch.g.visible=true;
     s.ch.g.position.set(s.seat.x,0,s.seat.z);s.ch.g.rotation.set(0,Math.PI,0);
     s.ch.body.rotation.set(0,0,0);s.ch.body.scale.set(1,1,1);s.ch.body.position.y=0;
@@ -5313,6 +6191,7 @@ $('againBtn').addEventListener('click',function(){startGame(G.sandbox);});
 var SUBJECT_MOD={
   '國文課':{moodRate:0,quiet:1},'數學課':{moodRate:.06,quiet:1.25,sleepy:true},
   '英文課':{moodRate:.03,quiet:1},'體育課':{moodRate:.14,quiet:.8,energy:1.3},
+  '生物課':{moodRate:-.04,quiet:1.18},'自然課':{moodRate:-.02,quiet:1.1},
   '自習課':{moodRate:-.22,quiet:1.45},'班會':{moodRate:-.05,quiet:1.1},
   '午休':{moodRate:-.16,quiet:1.3,dim:true},'早自習':{moodRate:0,quiet:1.1},
   '放學':{moodRate:0,quiet:1}};
@@ -5389,6 +6268,47 @@ function startTask(type){
     task.title=(type==='comfort'?'安撫 ':'沒收手機 ')+task.student.name;
     actCard('',type==='comfort'?'有人不開心':'手機響了');
     pop(type==='comfort'?'走過去安撫他':'找到響鈴的手機',task.student.seat.x,2.1,task.student.seat.z,'boo');
+  }else if(type==='clean'){
+    task.title='大掃除檢查'; task.need=4; task.timer=75;
+    [[-7.85,11.9],[7.85,11.9],[-3.6,-4.6],[8.3,3.2]].forEach(function(pt){
+      task.targets.push({x:pt[0],z:pt[1],done:false,marker:makeMarker(pt[0],1.15,pt[1],0x9fd0ee)});});
+    actCard('','大掃除');
+    pop('巡到四個角落，檢查打掃乾淨沒',0,2.3,-3,'cheer');
+  }else if(type==='windows'){
+    task.title='關窗戶'; task.need=3; task.timer=55;
+    [[-8.3,2.5],[-8.3,8.5],[8.3,6.5]].forEach(function(pt){
+      task.targets.push({x:pt[0],z:pt[1],done:false,marker:makeMarker(pt[0],1.5,pt[1],0x9fd0ee)});});
+    actCard('','下雨了');
+    pop('雨飄進來了，快去關三扇窗',0,2.3,-3,'boo');
+  }else if(type==='lost'){
+    if(!sit.length)return;
+    task.student=pick(sit); task.need=2; task.timer=80;
+    task.title='找失物（'+task.student.name+' 的）';
+    task.item=pick(['鉛筆盒','悠遊卡','水壺','外套','作業本']);
+    var spots=[[-3.4,-4.4],[-8.1,6.5],[7.85,11.9],[0,12.2]];
+    task.realSpot=(Math.random()*spots.length)|0;
+    spots.forEach(function(pt,i){
+      task.targets.push({x:pt[0],z:pt[1],done:false,real:i===task.realSpot,
+        marker:makeMarker(pt[0],1.1,pt[1],0xffd75e)});});
+    actCard('','東西不見了');
+    pop(task.student.name+' 的'+task.item+'不見了，去找找看',
+      task.student.seat.x,2.1,task.student.seat.z,'boo');
+  }else if(type==='exam'){
+    if(sit.length<4)return;
+    task.title='小考監考'; task.need=1; task.timer=60;
+    task.cheatAt=rnd(4,8); task.cheatT=0; task.cheater=null;
+    actCard('','小考監考');
+    pop('離席巡視，有人偷看小抄就走過去抓',0,2.3,-3,'cheer');
+  }else if(type==='escort'){
+    if(!sit.length)return;
+    task.student=pick(sit); task.need=1; task.timer=75;
+    task.title='陪 '+task.student.name+' 去保健室';
+    task.path=[{x:task.student.aisleX,z:task.student.seat.z}];
+    task.student.state='escort'; task.student.grace=true; task.student.nav=null;
+    task.student.duckT=.8; setMouth(task.student.ch,2);
+    actCard('','有人不舒服');
+    pop(task.student.name+' 不舒服，陪他走到右側門',
+      task.student.seat.x,2.1,task.student.seat.z,'boo');
   }
   G.task=task; hud();
 }
@@ -5402,6 +6322,11 @@ function completeTask(msg,trust,points){
 }
 function failTask(msg){
   if(!G.task)return;
+  if(G.task.type==='escort'&&G.task.student&&G.task.student.state==='escort'){
+    var es=G.task.student; es.state='returning'; es.grace=true; es.duckT=0;
+    es.nav={kind:'return',speed:2.6,path:[{x:es.aisleX,z:-.85},
+      {x:es.aisleX,z:es.seat.z},{x:es.seat.x,z:es.seat.z}]};
+  }
   clearMarkers(); G.task=null; moodAdd(6); trustAdd(-3);
   bigText('任務失敗',msg,'#ff9a3d'); sBoo();
   if(G.taskQueue.length&&!G.over)schedulePending(2,function(){startTask(G.taskQueue.shift());});
@@ -5421,7 +6346,88 @@ function updateTask(dt){
     if(near&&Math.random()<dt*1.4){task.wakes++;moodAdd(2);
       pop('吵醒人了…',P.x,2.2,P.z,'boo');}
   }
-  if(G.walk&&(task.type==='collect'||task.type==='patrol'||task.type==='lunch')){
+  if(task.type==='lost'&&G.walk){
+    task.targets.forEach(function(tg){
+      if(tg.done)return;
+      if(Math.hypot(P.x-tg.x,P.z-tg.z)<1.35){
+        tg.done=true; scene.remove(tg.marker);
+        taskMarkers=taskMarkers.filter(function(m){return m!==tg.marker;});
+        if(task.stage===0&&tg.real){
+          task.stage=1; task.got=1; buzz(20); tone(880,.16,'triangle',.1,1320);
+          pop('找到了！是'+task.item,tg.x,1.8,tg.z,'cheer');
+          burst(tg.x,1.2,tg.z,0xffd75e,18,1.6,2,.045);
+          clearMarkers(); task.targets=[];
+          var ow=task.student;
+          task.targets.push({x:ow.seat.x,z:ow.deskZ,done:false,real:true,
+            marker:makeMarker(ow.seat.x,1.15,ow.deskZ,0x8fe07a)});
+          pop('拿回去還給'+ow.name,ow.seat.x,2.1,ow.seat.z,'cheer'); hud();
+        }else if(task.stage===1){
+          task.got=2; affAdd(task.student,6,'艾陵老師幫忙找到'+task.item);
+          pop('謝謝老師！',task.student.seat.x,2.1,task.student.seat.z,'cheer');
+          completeTask(task.item+'物歸原主',6,16);
+        }else{
+          pop('這裡沒有…',tg.x,1.7,tg.z,'boo'); noise(.1,.2,600); hud();
+        }
+      }
+    });
+    return;
+  }
+  if(task.type==='exam'){
+    if(!task.cheater){
+      task.cheatAt-=dt;
+      if(Math.random()<dt*.5)pop('監考中…',P.x,2.3,P.z,'cheer');
+      if(task.cheatAt<=0){
+        var sitE=students.filter(function(x){return x.state==='sit';});
+        if(sitE.length){
+          task.cheater=pick(sitE); task.cheatT=11;
+          task.targets.push({x:task.cheater.seat.x,z:task.cheater.deskZ,done:false,
+            marker:makeMarker(task.cheater.seat.x,1.35,task.cheater.deskZ,0xff6b5e)});
+          pop('有人在偷看小抄！',task.cheater.seat.x,2.2,task.cheater.seat.z,'boo');
+          sAlarm(); buzz([30,40,30]);
+        }
+      }
+    }else{
+      task.cheatT-=dt;
+      if(Math.random()<dt*1.2)pop('偷看中…',task.cheater.seat.x,2.05,task.cheater.seat.z,'boo');
+      if(G.walk&&Math.hypot(P.x-task.cheater.seat.x,P.z-task.cheater.deskZ)<1.7){
+        var chName=task.cheater.name;
+        pop('抓到了！',task.cheater.seat.x,2.2,task.cheater.seat.z,'cheer');
+        G.forcedCases.push({name:chName,caseObj:C('小考偷看小抄，還把小抄藏袖子裡',
+          '「我只是看一眼…」',300,'cheat','證據：小抄從袖子裡掉出來，艾陵老師親眼看到')});
+        completeTask('抓到作弊，送交判決',6,18);
+        return;
+      }
+      if(task.cheatT<=0){failTask('小抄藏起來了，沒抓到');return;}
+    }
+    return;
+  }
+  if(task.type==='escort'&&task.student){
+    var es2=task.student,ep=es2.ch.g.position;
+    if(es2.state!=='escort'){clearMarkers();G.task=null;hud();return;}
+    var distP=Math.hypot(P.x-ep.x,P.z-ep.z);
+    if(task.path&&task.path.length){
+      followPath(ep,task.path,2.4,dt,es2.ch,es2);
+    }else if(distP<4.2&&distP>1.15){
+      var dxe=P.x-ep.x,dze=P.z-ep.z,de=Math.hypot(dxe,dze)||1;
+      moveSolid(ep,dxe/de*2.55*dt,dze/de*2.55*dt,.25,es2.grace?es2.name:null);
+      es2.ch.g.rotation.y=angLerp(es2.ch.g.rotation.y,Math.atan2(dxe,dze),Math.min(1,dt*6));
+      animateChar(es2.ch,G.time,'walk',dt);
+    }else{
+      animateChar(es2.ch,G.time,'stand',dt);
+      if(distP>=4.2&&Math.random()<dt*.7)pop('老師等等我…',ep.x,2.0,ep.z,'boo');
+    }
+    if(Math.hypot(ep.x-8.55,ep.z+1.3)<1.15){
+      es2.state='leaving'; es2.grace=true; es2.duckT=0; setMouth(es2.ch,1);
+      es2.nav={kind:'leave',speed:2.8,path:[{x:8.85,z:-1.3}]};
+      affAdd(es2,7,'不舒服時艾陵老師陪去保健室');
+      schedulePending(34,function(){
+        if(es2.state==='gone'&&!G.over&&!G.brawl)arriveStudent(es2);});
+      completeTask(es2.name+' 到保健室了',7,18);
+    }
+    return;
+  }
+  if(G.walk&&(task.type==='collect'||task.type==='patrol'||task.type==='lunch'||
+              task.type==='clean'||task.type==='windows')){
     task.targets.forEach(function(tg){
       if(tg.done)return;
       var need=task.type==='collect'?1.45:1.2;
@@ -5429,9 +6435,16 @@ function updateTask(dt){
         tg.done=true; task.got++; scene.remove(tg.marker);
         taskMarkers=taskMarkers.filter(function(m){return m!==tg.marker;});
         tone(880,.14,'triangle',.09,1320); buzz(18);
-        pop(task.type==='collect'?'作業收到了':'巡查完成',tg.x,1.7,tg.z,'cheer');
+        if(task.type==='clean')spawnDust(tg.x,.7,tg.z,8,1.2);
+        if(task.type==='windows'){spawnDust(tg.x,1.5,tg.z,6,.8,0x9fd0ee);
+          noise(.16,.25,1400);}
+        pop(task.type==='collect'?'作業收到了':task.type==='clean'?'這裡掃乾淨了':
+            task.type==='windows'?'窗戶關好了':'巡查完成',tg.x,1.7,tg.z,'cheer');
         if(task.got>=task.need){
           if(task.type==='lunch'&&task.wakes===0)completeTask('全班睡得很安穩',7,20);
+          else if(task.type==='clean')completeTask('教室亮晶晶',6,16);
+          else if(task.type==='windows'){G.weather='雨天';
+            completeTask('雨進不來了',6,16);}
           else completeTask(task.title+' 完成',5,15);
         }else hud();
       }
@@ -5461,10 +6474,12 @@ function hiddenFound(id,label){
 }
 /* ============ 每日課表／天氣／事件 ============ */
 var DAY_EVENTS=['今天合作社布丁特價','走廊有紙飛機大賽的傳單','圖書館新書到館','操場籃球社招人',
-  '艾陵老師的粉筆盒又不見了','全班在猜今天誰會遲到','窗邊的貓又來了','班級佈告欄要更新了'];
+  '艾陵老師的粉筆盒又不見了','全班在猜今天誰會遲到','窗邊的貓又來了','班級佈告欄要更新了',
+  '生物實驗室新到一批標本瓶','窗台的豆芽又長高了','今天生物課要看顯微鏡','生態瓶裡的蝦子生寶寶了'];
 function genDaySchedule(){
-  var pool=['國文','數學','英文','自然','社會','體育','自習','班會','美術','音樂'];
+  var pool=['國文','數學','英文','生物','社會','體育','自習','班會','美術','音樂'];
   G.schedule=shuffle(pool.slice()).slice(0,6);
+  if(G.schedule.indexOf('生物')<0)G.schedule[(Math.random()*6)|0]='生物'; /* 艾陵是生物老師，每天至少一節生物課 */
   G.weather=pick(['晴天','晴天','陰天','雨天','晴天']);
   G.dayEvent=pick(DAY_EVENTS);
   G.subjects=G.schedule.map(function(x){return x+'課';});
@@ -5630,10 +6645,10 @@ function tutStart(sandbox){
   if(!SET.tutorial)return;
   TUT.steps=sandbox?[
     {id:'walk',tx:'左下搖桿走動，拖曳畫面轉視角'},
-    {id:'interact',tx:'靠近物品或地點，按黃色「互動」按鈕'},
+    {id:'interact',tx:'走近黑板按「生物黑板」寫板書；窗戶、盆栽、實驗桌也能互動'},
     {id:'leave',tx:'右側門出去是校園：福利社、圖書館、操場都在那'}]:[
     {id:'judge',tx:'點桌上的圓盤判決：無罪到退學，判得準全班服氣'},
-    {id:'leave',tx:'不用按按鈕：動左下搖桿就離席，右側門出去是校園'}];
+    {id:'leave',tx:'動搖桿離席去寫黑板；學生丟紙團時按住「開盾」，飛近按「反擊」'}];
   TUT.step=0;TUT.on=true;tutShow();
 }
 function tutShow(){
@@ -5753,6 +6768,277 @@ $('setBtn').addEventListener('pointerdown',function(e){e.preventDefault();audio(
   if(G.mode==='start')return;openSettings(false);});
 $('setClose').addEventListener('click',closeSettings);
 
+/* ============ 教室細節互動：黑板／窗戶／植物／實驗桌／講桌 ============ */
+var DETAIL_CD={};
+function detailReward(key,trust,points,mood){
+  var now=G.time,first=!DETAIL_CD[key]||now-DETAIL_CD[key]>42;
+  if(first){DETAIL_CD[key]=now;if(trust)trustAdd(trust);if(points)pointsAdd(points);}
+  if(mood)moodAdd(first?mood:Math.round(mood/2));
+  return first;
+}
+function studentLine(lines,cls){
+  var sit=students.filter(function(st){return st.state==='sit';});
+  if(!sit.length)return;
+  var st=pick(sit),pp=st.ch.g.position;
+  pop(pick(lines),pp.x,2.0,pp.z,cls||'cheer');
+}
+function boardWrite(kind){
+  boardFace();
+  var next=(BOARD.lesson+1)%BIO_LESSONS.length;
+  if(kind==='draw'&&BOARD.lesson>=0&&BOARD.progress<.98){
+    setClassAttention(6,false);
+    boardAnimStart('draw',2.0,function(){
+      BOARD.stats.draw++;BOARD.lastWriteAt=G.time;
+      detailReward('boardDraw',3,8,-5);
+      studentLine([BIO_LESSONS[BOARD.lesson].cheer,BIO_LESSONS[BOARD.lesson].note,'圖畫得好清楚！']);
+      pop('生物圖畫好了',0,2.5,-4.6,'cheer');sCheer();
+    });
+    pop('艾陵老師畫'+BIO_LESSONS[BOARD.lesson].title+'的圖',0,2.5,-4.6,'cheer');
+    return;
+  }
+  BOARD.lesson=next;BOARD.mode='lesson';BOARD.progress=0;BOARD.answer='';
+  drawBoard();setClassAttention(8,false);
+  var lesson=BIO_LESSONS[next];
+  pop(kind==='draw'?'艾陵老師畫生物圖':'艾陵老師寫生物板書',0,2.55,-4.6,'cheer');
+  boardAnimStart(kind==='draw'?'draw':'write',kind==='draw'?2.8:3.1,function(){
+    if(kind==='draw')BOARD.stats.draw++;else BOARD.stats.write++;
+    BOARD.lastWriteAt=G.time;
+    detailReward(kind==='draw'?'boardDraw':'boardWrite',3,9,-6);
+    studentLine([lesson.cheer,lesson.note,'抄筆記抄筆記','生物課開始了！']);
+    setTimeout(function(){studentLine([lesson.note,'老師寫字好快']);},650);
+    pop(lesson.title+' 板書完成',0,2.55,-4.6,'cheer');sCheer();buzz([18,30,18]);
+  });
+}
+function boardKnock(){
+  boardFace();
+  if(BOARD.knockCd>0){pop('剛敲過黑板，全班還安靜著',0,2.4,-4.6,'boo');return;}
+  BOARD.knockCd=7;BOARD.stats.knock++;
+  setClassAttention(4.5,true);
+  boardAnimStart('knock',.95,function(){
+    var wasNoisy=G.mood>=32;
+    moodAdd(wasNoisy?-12:-4);
+    if(wasNoisy)detailReward('boardKnock',2,5,0);
+    studentLine(['安靜了…','看黑板看黑板','老師要講重點了'],'cheer');
+    pop('全班安靜，看黑板',0,2.5,-4.6,'cheer');
+  });
+  pop('敲黑板：看這裡！',0,2.55,-4.6,'boo');
+}
+function boardErase(){
+  boardFace();
+  if(BOARD.mode==='title'||BOARD.progress<=.02){
+    pop('黑板已經很乾淨了',0,2.4,-4.6,'boo');return;
+  }
+  var justWritten=BOARD.lastWriteAt&&G.time-BOARD.lastWriteAt<13;
+  setClassAttention(3,false);
+  boardAnimStart('erase',1.7,function(){
+    BOARD.mode='title';BOARD.lesson=-1;BOARD.progress=0;BOARD.answer='';
+    BOARD.stats.erase++;drawBoard();
+    if(justWritten){
+      moodAdd(5);trustAdd(-1);
+      studentLine(['老師等一下！還沒抄完！','啊啊啊我的筆記！'],'boo');
+      pop('擦太快了，全班哀號',0,2.5,-4.6,'boo');sBoo();
+    }else{
+      detailReward('boardErase',1,4,-2);
+      studentLine(['黑板乾淨了','下一課寫什麼？']);
+      pop('黑板擦乾淨了',0,2.5,-4.6,'cheer');
+    }
+  });
+  pop('艾陵老師擦黑板',0,2.5,-4.6,'cheer');
+}
+var BIO_QUIZ=[
+ {q:'細胞的「發電廠」是哪個構造？',opts:['粒線體','細胞膜','葉綠體'],a:0,why:'粒線體負責產生能量'},
+ {q:'光合作用放出的氧氣來自哪裡？',opts:['二氧化碳','水','陽光'],a:1,why:'氧氣來自水的分解'},
+ {q:'DNA 裡 A 配哪一個？',opts:['C','G','T'],a:2,why:'A 配 T、C 配 G'},
+ {q:'哪個是生產者？',opts:['兔子','植物','狐狸'],a:1,why:'植物把陽光變成食物'},
+ {q:'看顯微鏡應該先用哪種倍率？',opts:['低倍','最高倍','隨便轉'],a:0,why:'先低倍找目標，再轉高倍'},
+ {q:'植物細胞有、動物細胞沒有的是？',opts:['細胞核','細胞壁','細胞膜'],a:1,why:'細胞壁是植物細胞的特徵'}
+];
+function boardQuiz(){
+  boardFace();setClassAttention(7,false);
+  var item=BIO_QUIZ[BOARD.quizIdx%BIO_QUIZ.length];BOARD.quizIdx++;
+  pop('隨堂提問：看黑板想一想',0,2.55,-4.6,'cheer');
+  tone(880,.16,'triangle',.09,1174);
+  showChoice('生物隨堂提問',item.q,item.opts.map(function(op,oi){
+    return {label:op,fn:function(){
+      BOARD.answer=item.opts[item.a];drawBoard();
+      if(oi===item.a){
+        BOARD.stats.quiz++;
+        detailReward('boardQuiz',4,10,-5);
+        studentLine(['答對了！','我也會這題！','我剛剛有抄到！']);
+        pop('答對了！'+item.why,0,2.55,-4.6,'cheer');sCheer();buzz([20,35,20]);
+        burst(0,2.5,-5.55,0x8fe07a,22,2.2,2.2,.04);
+      }else{
+        moodAdd(4);trustAdd(-1);
+        studentLine(['答錯了…','原來是這樣','抄下來抄下來'],'boo');
+        pop('不對喔：'+item.why,0,2.55,-4.6,'boo');sBoo();
+      }
+    }};
+  }));
+}
+function boardChoice(){
+  boardFace();
+  var cur=BOARD.lesson>=0?BIO_LESSONS[BOARD.lesson].title:'還沒上課';
+  showChoice('生物黑板','目前板書：'+cur+'。艾陵老師站在黑板前，全班看著你。',[
+    {label:'寫生物板書',fn:function(){boardWrite('write');}},
+    {label:'畫生物圖',fn:function(){boardWrite('draw');}},
+    {label:'敲黑板管秩序',fn:function(){boardKnock();}},
+    {label:'隨堂提問',fn:function(){boardQuiz();}},
+    {label:'擦黑板',fn:function(){boardErase();}}
+  ]);
+}
+function windowChoice(pane){
+  var isOpen=pane&&pane.open;
+  showChoice('窗戶',isOpen?'窗戶開著，風吹進教室，窗簾輕輕搖。':'窗戶關著，窗外是操場和樹。',[
+    {label:isOpen?'關窗':'開窗換氣',fn:function(){
+      if(!pane)return;
+      pane.open=!pane.open;
+      noise(.22,.22,1500);tone(pane.open?520:420,.18,'triangle',.07,pane.open?760:300);
+      buzz(16);
+      for(var i=0;i<16;i++)
+        spawnP('chalk',-8.75,2.7+rnd(-.7,.7),pane.z+rnd(-1,1),
+          pane.open?rnd(1.2,2.4):rnd(-.4,.4),rnd(-.25,.35),rnd(-.5,.5),
+          {grav:.25,drag:1.4,flutter:2.4,life:1.1,sc:1.2,colors:[0xffffff,0xbfe9fb,0xdff7d2]});
+      if(pane.open&&G.weather==='雨天'){
+        moodAdd(6);studentLine(['雨飄進來了！','我的作業濕了！'],'boo');
+        pop('雨飄進教室了',-8.2,2.4,pane.z,'boo');
+      }else if(pane.open){
+        detailReward('windowOpen',2,4,-5);
+        studentLine(['好涼快','空氣變好了','窗邊好舒服']);
+        pop('開窗換氣，窗簾飄起來',-8.2,2.4,pane.z,'cheer');
+      }else{
+        detailReward('windowClose',1,3,G.weather==='雨天'?-5:-1);
+        studentLine([G.weather==='雨天'?'雨進不來了':'關好了']);
+        pop('窗戶關好了',-8.2,2.4,pane.z,'cheer');
+      }
+    }},
+    {label:'看窗外',fn:function(){
+      detailReward('windowLook',1,2,-2);
+      pop(pick(['操場有人在打球','樹葉在光合作用','雲飄得好慢','窗邊的貓剛走過去']),
+        -8.2,2.4,pane?pane.z:0,'cheer');
+      studentLine(['老師在看什麼？','我也想看窗外']);
+    }}
+  ]);
+}
+function plantChoice(){
+  showChoice('窗邊盆栽','艾陵老師照顧的植物，葉子綠得很健康。',[
+    {label:'澆水',fn:function(){
+      for(var i=0;i<30;i++)
+        spawnP('drop',-7.35+rnd(-.35,.35),2.25+rnd(0,.35),-5.15+rnd(-.3,.3),
+          rnd(-.25,.25),rnd(-.4,.1),rnd(-.25,.25),
+          {grav:5.5,drag:.7,life:.75,sy:1.6,colors:[0x7ec3e8,0xb9dcf2,0xffffff]});
+      noise(.3,.14,2400);buzz(14);
+      if(DETAIL.plantNewLeaf){
+        var leaf=DETAIL.plantNewLeaf;
+        tween(.8,function(e){leaf.scale.setScalar(Math.max(.01,e));},null,'back');}
+      DETAIL.plantLeaves.forEach(function(pl){
+        tween(.55,function(e){var ks=1+Math.sin(e*Math.PI)*.09;pl.m.scale.set(ks,ks*.82,ks);});});
+      detailReward('plantWater',2,5,-4);
+      studentLine(['植物喝水了','新葉子長出來了！','老師好會照顧植物']);
+      pop('澆水完成，長出新葉',-7.35,2.35,-5.15,'cheer');sCheer();
+    }},
+    {label:'觀察葉子',fn:function(){
+      detailReward('plantLook',2,3,-2);
+      pop('葉綠體正在行光合作用',-7.35,2.35,-5.15,'cheer');
+      studentLine(['原來葉子在工作','氧氣就是這樣來的']);
+      burst(-7.35,1.85,-5.15,0x8fe07a,14,1.4,1.8,.04);
+    }}
+  ]);
+}
+function labChoice(){
+  showChoice('生物實驗桌','顯微鏡、標本瓶、試管和生態瓶都排好了。',[
+    {label:'用顯微鏡',fn:function(){
+      if(DETAIL.lab){
+        DETAIL.lab.scopeLight.material.emissiveIntensity=1.6;
+        var sc=DETAIL.lab.scope;
+        tween(.7,function(e){sc.rotation.y=Math.sin(e*Math.PI)*.28;},
+          function(){sc.rotation.y=0;});
+        setTimeout(function(){if(DETAIL.lab)
+          DETAIL.lab.scopeLight.material.emissiveIntensity=.4;},2600);}
+      tone(1046,.2,'triangle',.08,1568);buzz(14);
+      burst(5.2,1.75,-5.45,0xbfe9fb,16,1.5,1.8,.04);
+      detailReward('labScope',3,7,-3);
+      studentLine(['我也想看細胞！','洋蔥表皮像房間','老師換我換我']);
+      pop('看見洋蔥表皮細胞了',6.25,2.25,-5.3,'cheer');sCheer();
+    }},
+    {label:'搖標本瓶',fn:function(){
+      if(DETAIL.lab)DETAIL.lab.jars.forEach(function(j){
+        tween(.75,function(e){j.g.rotation.z=Math.sin(e*Math.PI*4)*.13*(1-e);},
+          function(){j.g.rotation.z=0;});});
+      noise(.18,.18,3200);tone(1560,.14,'square',.06,2100);
+      for(var i=0;i<18;i++)
+        spawnP('drop',6.1+rnd(-.5,.5),1.55+rnd(0,.3),-5.55+rnd(-.15,.15),
+          rnd(-.4,.4),rnd(.7,1.7),rnd(-.3,.3),
+          {grav:-.9,drag:1.6,life:.8,sc:1.05,colors:[0x2fbf71,0xa9f0c5,0xffffff]});
+      detailReward('labJar',1,4,-2);
+      studentLine(['青蛙標本在動！','瓶子裡有泡泡','老師小心一點']);
+      pop('標本瓶裡冒泡泡',6.25,2.2,-5.3,'cheer');
+    }},
+    {label:'試管反應',fn:function(){
+      if(DETAIL.lab)DETAIL.lab.tubes.forEach(function(tb,ti){
+        tween(.9,function(e){
+          tb.fill.scale.y=1+Math.sin(e*Math.PI)*.55;
+          tb.g.position.y=1.05+Math.sin(e*Math.PI*3+ti)*.018*(1-e);},
+          function(){tb.fill.scale.y=1;tb.g.position.y=1.05;});});
+      noise(.32,.16,3600);
+      [660,880,1100,1320].forEach(function(f,i){
+        setTimeout(function(){tone(f,.14,'sine',.06,f*1.4);},i*85);});
+      for(var i=0;i<26;i++)
+        spawnP('drop',7.35+rnd(-.3,.3),1.45+rnd(0,.25),-5.35+rnd(-.12,.12),
+          rnd(-.55,.55),rnd(1.1,2.4),rnd(-.4,.4),
+          {grav:2.6,drag:1.2,life:.8,sc:1.1,
+           colors:[0xe05a7a,0x3aa6a0,0xffd75e,0x8a5ac9,0x53a65a]});
+      detailReward('labTube',2,6,-3);
+      studentLine(['變色了！','哇，冒泡泡','實驗好有趣']);
+      pop('試管反應成功，顏色變了',6.9,2.25,-5.3,'cheer');sCheer();
+    }},
+    {label:'餵生態瓶',fn:function(){
+      if(DETAIL.lab&&DETAIL.lab.ecoFish){
+        var fish=DETAIL.lab.ecoFish;
+        tween(.8,function(e){fish.position.y=.24+Math.sin(e*Math.PI)*.17;
+          fish.rotation.z=Math.sin(e*Math.PI*2)*.35;},
+          function(){fish.position.y=.24;fish.rotation.z=0;});}
+      for(var i=0;i<14;i++)
+        spawnP('drop',7.53+rnd(-.16,.16),1.65+rnd(0,.2),-5.66+rnd(-.12,.12),
+          rnd(-.25,.25),rnd(-.5,.1),rnd(-.2,.2),
+          {grav:4.5,drag:.8,life:.65,colors:[0xffd75e,0xffffff,0x9fd0ee]});
+      detailReward('labEco',2,5,-3);
+      studentLine(['魚跳起來了！','蝦子也來了','生態瓶好可愛']);
+      pop('生態瓶的魚吃飽了',7.3,2.2,-5.45,'cheer');
+    }}
+  ]);
+}
+function deskChoice(){
+  showChoice('講桌','生物作業、講義和艾陵老師的水杯都在這裡。',[
+    {label:'批改生物作業',fn:function(){
+      for(var i=0;i<18;i++)
+        spawnP('paper',2.5+rnd(-.35,.35),1.35+rnd(0,.3),-4.35+rnd(-.25,.25),
+          rnd(-.7,.7),rnd(.8,1.9),rnd(-.5,.5),
+          {grav:2.2,drag:2,flutter:6,life:1.0,noLook:true,bounce:.05,
+           colors:[0xffffff,0xffd9d2,0xdff7d2]});
+      [0,1,2].forEach(function(i){
+        setTimeout(function(){tone(1320+i*180,.09,'triangle',.06);},i*130);});
+      detailReward('deskGrade',3,8,-3);
+      studentLine(['老師在改我的作業','希望我寫對','細胞圖我畫很久']);
+      pop('生物作業批改完成',2.7,2.2,-4.2,'cheer');sCheer();
+    }},
+    {label:'整理講義',fn:function(){
+      DETAIL.globeBoost=7;
+      spawnDust(2.7,1.25,-4.35,9,1.1);
+      burst(2.7,1.45,-4.35,0xffffff,14,1.7,1.8,.04);
+      noise(.16,.18,1800);buzz(12);
+      detailReward('deskTidy',2,5,-2);
+      studentLine(['講桌變整齊了','地球儀轉好快']);
+      pop('講義整理好了',2.7,2.2,-4.2,'cheer');
+    }},
+    {label:'喝水休息',fn:function(){
+      G.hp=Math.min(160,G.hp+18);hud();
+      tone(740,.18,'sine',.08,980);
+      detailReward('deskWater',0,0,-1);
+      pop('喝水休息，體力 +18',2.7,2.2,-4.2,'cheer');
+    }}
+  ]);
+}
+
 /* ============ 自由互動：物品／地點（同學看胸前名牌認人，不再有互動對話） ============ */
 function interactPoint(pt){
   var id=pt.id;
@@ -5818,14 +7104,11 @@ function interactPoint(pt){
     G.hp=Math.min(160,G.hp+35);moodAdd(-4);
     pop('休息 體力+35',P.x,2.2,P.z,'cheer');hud();return;
   }
-  if(id==='blackboard'){
-    showChoice('黑板','黑板上寫著「218 班 · 班導艾陵」。',[
-      {label:'寫勵志話',fn:function(){trustAdd(2);moodAdd(-4);
-        pop('全班看了很有精神',0,2.3,-3,'cheer');}},
-      {label:'畫塗鴉',fn:function(){moodAdd(-6);hiddenFound('doodle','艾陵老師的黑板塗鴉');}},
-      {label:'擦黑板',fn:function(){pointsAdd(4);pop('黑板擦乾淨了',P.x,2.2,P.z,'cheer');}}
-    ]);return;
-  }
+  if(id==='blackboard'){boardChoice();return;}
+  if(id==='window'){windowChoice(pt.pane);return;}
+  if(id==='plant'){plantChoice();return;}
+  if(id==='lab'){labChoice();return;}
+  if(id==='teacherDesk'){deskChoice();return;}
 }
 
 /* 投籃小遊戲：指針技巧判定＋籃球拋物線動畫（進球穿網／沒進彈框） */
@@ -5888,6 +7171,8 @@ function refreshInteract(){
   if(G.mode==='play'&&!G.over&&!G.choice&&(G.walk||G.dismissal)){
     if(!G.brawl&&G.dismissal&&(G.dismissArrived>=18||G.dismissT>14)){
       label='放學'; fn=completeDismissal;
+    }else if(CAT.on&&Math.hypot(P.x-CAT.x,P.z-CAT.z)<2.1){
+      label='窗邊的貓'; fn=function(){catChoice();};
     }else if(G.task&&(G.task.type==='comfort'||G.task.type==='phone')&&G.task.student){
       var sp=G.task.student.ch.g.position;
       if(Math.hypot(P.x-sp.x,P.z-sp.z)<1.7){
@@ -5905,15 +7190,26 @@ function refreshInteract(){
       if(best){label=best.label;fn=(function(pt){return function(){interactPoint(pt);};})(best);}
     }
     if(!label&&G.zone==='class'){
-      var classPts=[{id:'door_campus',label:'去校園',x:8.55,z:-1.3},
-        {id:'blackboard',label:'黑板',x:-3.6,z:-5.1}];
-      if(G.boss)classPts=classPts.slice(0,1);
-      for(var i=0;i<classPts.length;i++){
-        var cp=classPts[i];
-        if(Math.hypot(P.x-cp.x,P.z-cp.z)<1.85){
-          label=cp.label;fn=(function(pt){return function(){interactPoint(pt);};})(cp);break;
+      var classPts=[{id:'door_campus',label:'去校園',x:8.55,z:-1.3,r:1.85}];
+      if(!G.boss){
+        if(P.z<-4.05){
+          var bx=clamp(P.x,-3.6,3.6);
+          classPts.push({id:'blackboard',label:'生物黑板',x:bx,z:-5.15,r:2.05});
         }
+        DETAIL.windowPanes.forEach(function(pane){
+          classPts.push({id:'window',label:pane.open?'窗戶（開著）':'窗戶',
+            x:-8.3,z:pane.z,r:1.95,pane:pane});});
+        classPts.push({id:'plant',label:'盆栽',x:-7.35,z:-4.5,r:1.85});
+        classPts.push({id:'lab',label:'生物實驗桌',x:6.25,z:-4.45,r:2.15});
+        classPts.push({id:'teacherDesk',label:'講桌',x:3.25,z:-3.45,r:1.95});
       }
+      var bestPt=null,bestD=1e9;
+      classPts.forEach(function(cp){
+        var d=Math.hypot(P.x-cp.x,P.z-cp.z);
+        if(d<cp.r&&d<bestD){bestD=d;bestPt=cp;}
+      });
+      if(bestPt){label=bestPt.label;
+        fn=(function(pt){return function(){interactPoint(pt);};})(bestPt);}
     }
   }
   G.interactFn=fn;
@@ -6020,10 +7316,147 @@ function argumentChoice(){
   ]);
 }
 
+function parentCallChoice(){
+  var sit=students.filter(function(x){return x.state==='sit';});
+  if(!sit.length){afterChoiceCase();return;}
+  var st=pick(sit);
+  showChoice('家長來電',st.name+' 的媽媽打來，想問他最近在學校的表現。',[
+    {label:'好好說明',fn:function(){trustAdd(5);pointsAdd(10);
+      pop('謝謝老師照顧',st.seat.x,2.0,st.seat.z,'cheer');
+      schedulePending(18,function(){if(st.state==='sit'){
+        pop(st.name+' 今天特別乖',st.seat.x,2.0,st.seat.z,'cheer');moodAdd(-4);}});
+      afterChoiceCase();}},
+    {label:'讓學生自己講',fn:function(){affAdd(st,4,'艾陵老師讓我自己跟媽媽講');
+      pop('媽，我很好啦…',st.seat.x,2.0,st.seat.z,'cheer');trustAdd(3);
+      afterChoiceCase();}},
+    {label:'晚點回電',fn:function(){moodAdd(4);
+      schedulePending(22,function(){pop('家長又打來了…',0,2.3,-3,'boo');trustAdd(-3);});
+      afterChoiceCase();}}
+  ]);
+}
+function classFundChoice(){
+  showChoice('班費怎麼用','班費還剩一筆錢，全班等你決定。',[
+    {label:'全班吃布丁',fn:function(){moodAdd(-12);trustAdd(5);
+      schedulePending(14,function(){bigText('布丁時間','','#ffd75e');sCheer();moodAdd(-6);
+        students.forEach(function(x){if(x.state==='sit')reactStudent(x,'verdict',0,-4,.8,true);});});
+      afterChoiceCase();}},
+    {label:'買文具粉筆',fn:function(){pointsAdd(15);trustAdd(3);
+      pop('粉筆補滿了',0,2.3,-3,'cheer');afterChoiceCase();}},
+    {label:'存校慶基金',fn:function(){trustAdd(4);moodAdd(3);
+      schedulePending(20,function(){pop('校慶攤位大受歡迎！',0,2.3,-3,'cheer');
+        pointsAdd(20);moodAdd(-8);});
+      afterChoiceCase();}}
+  ]);
+}
+function seatSwapChoice(){
+  var sit=students.filter(function(x){return x.state==='sit';});
+  if(sit.length<2){afterChoiceCase();return;}
+  var a=pick(sit),b=pick(sit.filter(function(x){return x!==a;}));
+  showChoice('換座位請求',a.name+' 想跟 '+b.name+' 換座位，說是看不到黑板。',[
+    {label:'准，現在換',fn:function(){
+      var aSeat=a.seat,bSeat=b.seat,aAisle=a.aisleX,bAisle=b.aisleX,aDesk=a.deskZ,bDesk=b.deskZ;
+      a.seat=bSeat;b.seat=aSeat;a.aisleX=bAisle;b.aisleX=aAisle;a.deskZ=bDesk;b.deskZ=aDesk;
+      [[a,aAisle,aSeat],[b,bAisle,bSeat]].forEach(function(it){
+        var st=it[0]; st.state='returning'; st.grace=true;
+        st.nav={kind:'return',speed:3.0,path:[{x:it[1],z:it[2].z},{x:it[1],z:-.85},
+          {x:st.aisleX,z:-.85},{x:st.aisleX,z:st.seat.z},{x:st.seat.x,z:st.seat.z}]};
+      });
+      trustAdd(4);moodAdd(-4);
+      pop('換好了！看得到黑板了',aSeat.x,2.0,aSeat.z,'cheer');
+      afterChoiceCase();}},
+    {label:'下週再說',fn:function(){moodAdd(3);
+      pop('好啦…',a.seat.x,2.0,a.seat.z,'boo');afterChoiceCase();}},
+    {label:'不准換',fn:function(){moodAdd(7);trustAdd(-3);
+      schedulePending(16,function(){if(a.state==='sit'){
+        pop(a.name+' 上課一直探頭看黑板',a.seat.x,2.0,a.seat.z,'boo');moodAdd(3);}});
+      afterChoiceCase();}}
+  ]);
+}
+function homeworkChoice(){
+  showChoice('功課抗議','全班聯名抗議：功課太多了，寫不完。',[
+    {label:'今天減量',fn:function(){moodAdd(-12);trustAdd(6);
+      schedulePending(18,function(){pop('作業全交齊了！',0,2.3,-3,'cheer');pointsAdd(12);});
+      afterChoiceCase();}},
+    {label:'維持原樣',fn:function(){moodAdd(8);
+      schedulePending(14,function(){pop('有人作業沒寫完…',0,2.3,-3,'boo');
+        if(!G.task&&Math.random()<.7)startTask('collect');});
+      afterChoiceCase();}},
+    {label:'改成小考',fn:function(){moodAdd(5);trustAdd(2);
+      pop('小考來了，準備好',0,2.3,-3,'boo');
+      schedulePending(6,function(){if(!G.task)startTask('exam');});
+      afterChoiceCase();}}
+  ]);
+}
+function festivalChoice(){
+  showChoice('校慶表演','校慶要到了，218 班要表演什麼？',[
+    {label:'全班 67',fn:function(){moodAdd(-10);trustAdd(5);
+      schedulePending(8,function(){start67();
+        pop('全班一起 67！',0,2.4,-3,'cheer');});
+      afterChoiceCase();}},
+    {label:'合唱',fn:function(){trustAdd(6);moodAdd(-6);sCheer();
+      schedulePending(16,function(){pop('合唱比賽得名了！',0,2.3,-3,'cheer');pointsAdd(18);});
+      afterChoiceCase();}},
+    {label:'話劇',fn:function(){trustAdd(4);moodAdd(-4);
+      schedulePending(16,function(){pop('話劇笑翻全校',0,2.3,-3,'cheer');
+        pointsAdd(14);moodAdd(-5);});
+      afterChoiceCase();}}
+  ]);
+}
+
+/* ---- 窗邊的貓 ---- */
+var CAT={grp:null,tail:null,on:false,t:0,x:-8.55,z:5.5};
+function buildCat(){
+  var g=new THREE.Group();
+  var body=new THREE.Mesh(geoSph(.21),mat(0xe8e2d4,.8));
+  body.scale.set(1,.82,1.25); body.position.y=.17; body.castShadow=true; g.add(body);
+  var head=new THREE.Mesh(geoSph(.155),mat(0xf2ecdd,.8));
+  head.position.set(0,.34,.24); head.castShadow=true; g.add(head);
+  [-1,1].forEach(function(sd){
+    var ear=new THREE.Mesh(geoCone(.055,.11),mat(0xe8e2d4,.8));
+    ear.position.set(sd*.09,.47,.22); ear.rotation.z=-sd*.25; g.add(ear);
+    var eye=new THREE.Mesh(geoSph(.022),mat(0x1c1e24,.4));
+    eye.position.set(sd*.06,.36,.375); g.add(eye);
+    var patch=new THREE.Mesh(geoSph(.09),mat(0xd98a4a,.8));
+    patch.scale.set(1,.5,1.2); patch.position.set(sd*.1,.3,-.05); g.add(patch);
+  });
+  var tail=new THREE.Mesh(geoCyl(.028,.04,.42,8),mat(0xd98a4a,.8));
+  tail.position.set(.16,.22,-.3); tail.rotation.x=.9; g.add(tail);
+  CAT.tail=tail; CAT.grp=g; g.visible=false; scene.add(g);
+}
+function showCat(){
+  if(!CAT.grp)buildCat();
+  CAT.on=true; CAT.t=26;
+  CAT.grp.visible=true;
+  CAT.grp.position.set(CAT.x,1.02,CAT.z);
+  CAT.grp.rotation.y=Math.PI/2;
+  actCard('','窗邊的貓');
+  pop('喵～窗邊有一隻貓',CAT.x,1.9,CAT.z,'cheer');
+  tone(880,.18,'sine',.07,1174);
+}
+function hideCat(){CAT.on=false;if(CAT.grp)CAT.grp.visible=false;}
+function catChoice(){
+  if(!CAT.on)return;
+  showChoice('窗邊的貓','一隻貓坐在窗台上看著你，全班都盯著看。',[
+    {label:'摸摸牠',fn:function(){moodAdd(-8);trustAdd(4);sCheer();
+      pop('呼嚕呼嚕…',CAT.x,1.9,CAT.z,'cheer');
+      burst(CAT.x,1.45,CAT.z,0xffd75e,16,1.4,1.8,.04);
+      hiddenFound('window_cat','摸到窗邊的貓了');
+      setTimeout(hideCat,1600);}},
+    {label:'餵布丁',fn:function(){
+      if(G.items.snack>0){G.items.snack--;moodAdd(-10);trustAdd(5);pointsAdd(8);
+        pop('貓吃布丁，全班融化',CAT.x,1.9,CAT.z,'cheer');
+        hiddenFound('window_cat','窗邊的貓吃布丁');}
+      else{moodAdd(3);pop('沒布丁了，貓失望地走了',CAT.x,1.9,CAT.z,'boo');}
+      setTimeout(hideCat,1600);}},
+    {label:'趕牠走',fn:function(){moodAdd(7);trustAdd(-3);
+      pop('老師好狠心…',0,2.3,-3,'boo');hideCat();}}
+  ]);
+}
 /* ---- 隨機事件 ---- */
 function randomEvent(){
-  var pool=['blackout','inspect','quake','birthday','plane'];
-  if(!G.task)pool.push('phone');
+  var pool=['blackout','inspect','quake','birthday','plane','visitor','snackSale'];
+  if(!G.task)pool.push('phone','rain','lost','cat');
+  if(!G.task&&G.judged>=2)pool.push('exam','escort');
   var ev=pick(pool);
   if(ev==='blackout'){
     G.dimT=9; actCard('','突然停電'); moodAdd(5);
@@ -6048,9 +7481,44 @@ function randomEvent(){
     var sit2=students.filter(function(x){return x.state==='sit';});
     if(sit2.length){var st2=pick(sit2);
       throwProj({x:st2.seat.x,y:1.7,z:st2.seat.z},{x:rnd(-3,3),y:1.5,z:-2},'paper',0);
-      pop('紙飛機！',st2.seat.x,2.0,st2.seat.z,'cheer');moodAdd(-3);}
+      pop('紙飛機！',st2.seat.x,2.0,st2.seat.z,'cheer');moodAdd(-3);
+      if(Math.random()<.45)schedulePending(10,function(){
+        var sit3=students.filter(function(x){return x.state==='sit';});
+        if(sit3.length>2){actCard('','紙飛機大賽');
+          for(var i=0;i<5;i++)(function(i){setTimeout(function(){
+            var sx=pick(sit3);
+            throwProj({x:sx.seat.x,y:1.7,z:sx.seat.z},
+              {x:rnd(-4,4),y:1.6,z:rnd(-3,4)},'paper',0);
+          },i*260);})(i);
+          moodAdd(5);pop('紙飛機滿天飛！按肅靜壓下來',0,2.4,-3,'boo');}});}
   }else if(ev==='phone'){
     startTask('phone');
+  }else if(ev==='rain'){
+    G.weather='雨天'; hud(); startTask('windows');
+  }else if(ev==='lost'){
+    startTask('lost');
+  }else if(ev==='exam'){
+    startTask('exam');
+  }else if(ev==='escort'){
+    startTask('escort');
+  }else if(ev==='cat'){
+    if(!CAT.on)showCat();
+  }else if(ev==='visitor'){
+    actCard('','轉學生參觀');
+    if(G.mood<45){trustAdd(6);pointsAdd(10);
+      pop('轉學生：「這班氣氛好好！」',0,2.3,-3,'cheer');}
+    else{moodAdd(5);pop('轉學生被嚇到了…',0,2.3,-3,'boo');}
+  }else if(ev==='snackSale'){
+    if(G.choice)return;
+    showChoice('合作社布丁特價','布丁買一送一，只剩最後幾顆。要幫全班買嗎？（花 15 點數）',[
+      {label:'買！全班吃',fn:function(){
+        if(G.points>=15){pointsAdd(-15);moodAdd(-12);trustAdd(5);sCheer();
+          pop('布丁時間！',0,2.3,-3,'cheer');}
+        else{moodAdd(4);pop('點數不夠…全班失望',0,2.3,-3,'boo');}}},
+      {label:'自己吃就好',fn:function(){G.items.snack++;
+        pop('布丁收進口袋',0,2.3,-3,'cheer');moodAdd(3);}},
+      {label:'不買',fn:function(){moodAdd(3);pop('布丁賣完了…',0,2.3,-3,'boo');}}
+    ]);
   }
 }
 
@@ -6133,15 +7601,21 @@ function completeDismissal(){
 function afterJudge(){
   if(G.over||G.brawl)return;
   if(G.judged>=10){startDismissal();return;}
-  if(G.judged===3){bell();actCard('',periodMod().name);startTask(Math.random()<.5?'collect':'patrol');}
+  if(G.judged===3){bell();actCard('',periodMod().name);
+    startTask(pick(['collect','patrol','clean','lost']));}
   else if(G.judged===5){
     G.awaitingCase=true;
-    pick([leaveChoice,meetingChoice,argumentChoice])();
+    pick([leaveChoice,meetingChoice,argumentChoice,parentCallChoice,
+          classFundChoice,seatSwapChoice,homeworkChoice,festivalChoice])();
     return;
   }
-  else if(G.judged===6){bell();actCard('','午休');startTask('lunch');}
+  else if(G.judged===6){bell();actCard('','午休');
+    var lunchEv=Math.random();
+    if(lunchEv<.55)startTask('lunch');
+    else if(lunchEv<.8&&!CAT.on)showCat();
+    else startTask('clean');}
   else if(G.judged===8){bell();actCard('',periodMod().name);
-    startTask(Math.random()<.5?'comfort':'phone');}
+    startTask(pick(['comfort','phone','exam','escort']));}
   nextCase();
 }
 
@@ -6177,10 +7651,19 @@ function updateDay(dt){
   G.memeT-=dt;
   if(G.memeT<=0){G.memeT=rnd(30,55);
     if(!G.brawl&&!G.dismissal)start67();}
+  /* 窗邊的貓：尾巴搖、偶爾喵、太久沒理就走 */
+  if(CAT.on&&CAT.grp){
+    CAT.t-=dt;
+    if(CAT.tail)CAT.tail.rotation.z=Math.sin(G.time*3.2)*.45;
+    CAT.grp.position.y=1.02+Math.sin(G.time*2.1)*.012;
+    if(Math.random()<dt*.12){pop('喵～',CAT.x,1.85,CAT.z,'cheer');
+      tone(880,.16,'sine',.05,1174);}
+    if(CAT.t<=0){pop('貓走了…',CAT.x,1.85,CAT.z,'boo');hideCat();}
+  }
   /* 隨機事件 */
   G.eventT-=dt;
-  if(G.eventT<=0){G.eventT=rnd(22,38);
-    if(!G.brawl&&!G.choice&&!G.dismissal&&G.judged>=1)randomEvent();}
+  if(G.eventT<=0){G.eventT=rnd(20,34);
+    if(!G.brawl&&!G.choice&&!G.dismissal&&(G.judged>=1||G.sandbox))randomEvent();}
   updateTask(dt);
   if(G.dismissal){
     G.dismissT+=dt;
@@ -6236,7 +7719,9 @@ function animateChar(ch,t,mode,dt){
    舊版只有課桌中心圓：椅子完全沒碰撞、桌角會切進身體、突進直接穿桌。
    現在每張課桌＋椅子都是矩形，本人進出座位只放行自己的椅子（grace）。 */
 var OBSTACLE_RECTS=[{x1:-3.5,x2:3.5,z1:-5.45,z2:-3.72,owner:null,kind:'desk'},
-                   {x1:-.62,x2:.62,z1:-1.82,z2:-1.08,owner:null,kind:'desk'}];
+                   {x1:-.62,x2:.62,z1:-1.82,z2:-1.08,owner:null,kind:'desk'},
+                   {x1:4.62,x2:7.88,z1:-5.92,z2:-5.04,owner:null,kind:'lab'},
+                   {x1:-7.78,x2:-6.92,z1:-5.58,z2:-4.72,owner:null,kind:'plant'}];
 var _solidCache=null,_solidCacheKey='';
 function solidRects(){ /* 快取：每幀上百次碰撞查詢不再反覆 concat 配置 */
   var key=deskColliders.length+':'+propRects.length;
@@ -6397,6 +7882,8 @@ function update(dt){
   }
   if(zhouStudent&&zhouStudent.zhouCdT>0)zhouStudent.zhouCdT-=dt;
   updateZhouBtn();
+  updateShield(dt);
+  updateBoard(dt);
   var cdEl=$('hammerCd'),cdK=clamp(G.swingCd/Math.max(.01,curWeapon().cd),0,1);
   if(cdK>0){cdEl.style.opacity='1';cdEl.style.setProperty('--cd',cdK.toFixed(3));}
   else if(cdEl.style.opacity!=='0')cdEl.style.opacity='0';
@@ -6410,11 +7897,12 @@ function update(dt){
   /* 左手：休息＋呼吸＋拍桌 */
   P.tapT=Math.max(0,P.tapT-dt);
   var tap=P.tapT>0?Math.sin((.34-P.tapT)/.34*Math.PI):0;
-  var lTarget=G.walk?_lWalk.set(-hw*.97,-.68,-.95):VM.lRest;
-  vmL.position.lerp(lTarget,Math.min(1,dt*7));
+  var lTarget=G.shieldOn?_lWalk.set(-hw*.34,-.18,-1.0):
+    (G.walk?_lWalk.set(-hw*.97,-.68,-.95):VM.lRest);
+  vmL.position.lerp(lTarget,Math.min(1,dt*(G.shieldOn?13:7)));
   vmL.position.y+=Math.sin(t*1.8)*.006+tap*.16;
   vmL.position.z+=tap*-.1;
-  vmL.rotation.x=.15-tap*.55; vmL.rotation.z=.12;
+  vmL.rotation.x=G.shieldOn?-.85:(.15-tap*.55); vmL.rotation.z=G.shieldOn?-.25:.12;
   if(G.walk&&P.moving>.1)vmL.position.y+=Math.sin(P.bobT*2)*.035;
   /* 右手木槌 */
   if(P.slamAnim){
@@ -6436,6 +7924,18 @@ function update(dt){
       vmR.rotation.x=lerp(-1.25,VM.rSeatRotX,e3); vmR.rotation.z=lerp(-.08,VM.rSeatRotZ,e3);
     }
     if(k>=1)P.slamAnim=null;
+  }else if(P.counterT>0){
+    P.counterT-=dt;
+    var ck=1-clamp(P.counterT/.34,0,1),ce=Math.sin(ck*Math.PI);
+    vmR.position.set(lerp(hw*.82,-hw*.55,ck),-.08+ce*.22,-1.02);
+    vmR.rotation.x=-1.15+ce*.35;vmR.rotation.z=lerp(-1.05,1.0,ck);
+    if(P.counterT<=0)vmWeaponGroups.forEach(function(g,k2){g.visible=(k2===G.weapon);});
+  }else if(BOARD.handT>0&&G.walk){
+    /* 寫黑板／擦黑板：右手在前方左右移動，像真的拿粉筆寫 */
+    var hk=G.time*3.4;
+    vmR.position.set(hw*.30+Math.sin(hk)*hw*.34,-.12+Math.cos(hk*1.7)*.13,-1.04);
+    vmR.rotation.x=-.72+Math.sin(hk*2.1)*.16;
+    vmR.rotation.z=-.28+Math.cos(hk)*.22;
   }else if(P.swingAnim){
     var s=P.swingAnim; s.t+=dt;
     var rest=VM.rWalk,windEnd=Math.max(.07,s.strikeT-.07);
@@ -6452,13 +7952,14 @@ function update(dt){
       whip:    [[.9,.3,-.70,1.1,-1.0],[.2,-.08,-1.20,-1.9,.25]],      /* 教鞭：甩鞭 */
       mega:    [[.62,.42,-.72,1.25,-.35],[.1,-.62,-.92,-2.0,.1]],     /* 字典：高舉慢砸 */
       throweraser:[[.82,.12,-.72,.7,-.8],[.3,-.02,-1.22,-1.35,-.1]], /* 板擦：甩手飛出 */
+      specimen:[[.8,.16,-.74,.75,-.75],[.3,.02,-1.2,-1.3,-.1]], /* 標本瓶：拋出 */
       cross:   [[.55,.34,-.74,1.1,-.3],[.22,-.3,-1.05,-1.7,.05]],    /* 金十字：高舉降光柱 */
       stamp:   [[.6,.48,-.7,1.35,-.3],[.12,-.66,-.9,-2.15,.08]]      /* 印章：高舉重蓋 */
     };
     function fireStrike(){
       if(s.struck)return; s.struck=true;
       strikeHit(s.lock,s.weapon);
-      if(mode==='throwball'||mode==='throweraser'){ /* 丟出去了，手上暫時沒東西 */
+      if(mode==='throwball'||mode==='throweraser'||mode==='specimen'){ /* 丟出去了，手上暫時沒東西 */
         var gi=WEAPONS.indexOf(s.weapon);
         if(vmWeaponGroups[gi])vmWeaponGroups[gi].visible=false;
       }
@@ -6576,17 +8077,6 @@ function update(dt){
     updateCharFx(accused,dt);
   }
 
-  /* 不滿高時同學丟紙團砸講桌 */
-  if(G.mode==='play'&&!G.brawl&&!G.walk&&G.mood>=55&&!G.over){
-    G.chalkT-=dt;
-    if(G.chalkT<=0){G.chalkT=rnd(1.6,2.8);
-      var st=pick(students.filter(function(x){return x.state==='sit';}));
-      if(st){var p0=st.ch.g.position;
-        var pr=throwProj({x:p0.x,y:1.5,z:p0.z},{x:rnd(-.5,.5),y:1.9,z:-5.2},'paper',0);
-        pr.atCamera=true;
-        pop(pick(BOO),p0.x,1.85,p0.z,'boo');}
-    }
-  }
 
   /* ===== 玩家移動（第一人稱） ===== */
   var mx=joy.x,my=joy.y;
@@ -6660,7 +8150,7 @@ function update(dt){
       var runWant=(magRaw>.93&&P.slowT<=0)?1.26:1;
       P.runK+=(runWant-P.runK)*(1-Math.exp(-dt*(runWant>1?2.2:5)));
       if(P.runK>1.08)G.fovKick=Math.max(G.fovKick,(P.runK-1)*11);
-      var spd=P.speed*(curWeapon().moveMul||1)*((G.zhouItem&&G.zhouEquipped)?.96:1)*(P.slowT>0?.45:1)*mag*P.runK;
+      var spd=P.speed*(curWeapon().moveMul||1)*((G.zhouItem&&G.zhouEquipped)?.96:1)*(P.slowT>0?.45:1)*(G.shieldOn?.55:1)*mag*P.runK;
       var wantVx=(rx*nx+fx*-ny)*spd, wantVz=(rz*nx+fz*-ny)*spd;
       var accel=1-Math.exp(-(mag>0?12:8.5)*dt); /* 起步俐落、停步有慣性 */
       P.vx+=(wantVx-P.vx)*accel; P.vz+=(wantVz-P.vz)*accel;
@@ -6677,7 +8167,7 @@ function update(dt){
     }
     collidePlayer();
     /* 走回講桌前自動坐下（不用回座按鈕） */
-    if(!G.brawl&&!P.lunge&&G.zone==='class'&&P.z<-3.18&&Math.abs(P.x)<2.2&&!G.sandbox){
+    if(!G.brawl&&!P.lunge&&G.zone==='class'&&P.z<-3.18&&P.z>-4.05&&Math.abs(P.x)<2.2&&!G.sandbox){
       if(ml>.12)G.leaveLatch=true; /* 還推著搖桿就先坐好，放開回中才能再離席 */
       setWalk(false);}
   }
@@ -6766,14 +8256,19 @@ function update(dt){
       s.leanTX*=Math.exp(-dt*2.4); s.leanTZ*=Math.exp(-dt*2.4);
       s.ch.body.position.x=s.leanX; s.ch.body.position.z=s.leanZ;
       s.ch.body.rotation.z+=s.leanX*.55;
-      /* 頭看向被告或走下來的你 */
-      var lookX=G.walk?P.x:0, lookZ=G.walk?P.z:-0.85;
+      /* 頭看向被告、走下來的你，或黑板（上生物課時全班看黑板） */
+      s.attentionT=Math.max(0,(s.attentionT||0)-dt);
+      var lookX=s.attentionT>0?0:(G.walk?P.x:0),
+          lookZ=s.attentionT>0?-6.0:(G.walk?P.z:-0.85);
       var wantYaw=Math.atan2(lookX-p.x,lookZ-p.z);
       var diff=wantYaw-Math.PI;
       while(diff>Math.PI)diff-=Math.PI*2; while(diff<-Math.PI)diff+=Math.PI*2;
       var wantHead=s.baseHeadRy-clamp(diff,-.7,.7)*.72;
       s.ch.headRy+=(wantHead-s.ch.headRy)*Math.min(1,dt*3.5);
       /* 小動作：偶爾輕輕抬手（smoothstep 緩入緩出，幅度小，不抽搐） */
+      if(s.paperWindT>0){s.paperWindT-=dt;
+        s.ch.armR.rotation.x=-2.55+Math.sin(t*22+s.ch.phase)*.14;
+        s.ch.armR.rotation.z=-.35;s.ch.foreR.rotation.x=-.9;}
       var fidget=clamp((Math.sin(t*.31+s.ch.phase*3.1)-.90)/.10,0,1);
       fidget=fidget*fidget*(3-2*fidget);
       if(fidget>0&&s.duckT>=0)s.ch.armR.rotation.x-=fidget*.55;
@@ -7339,6 +8834,7 @@ function update(dt){
     boss.g.position.y=.28;
   }
 
+  updatePaperThrows(dt);
   collideBodies(dt);
   updateFlyProps(dt);
   updateBlobShadows();
@@ -7355,10 +8851,80 @@ function update(dt){
       if(tp){pr.to.x=tp.x;pr.to.z=tp.z;pr.to.y=1.35;}
       else pr.target=null;
     }
+    if(pr.friendlyCounter&&pr.counterTarget&&pr.counterTarget.ch){
+      var ctp=pr.counterTarget.ch.g.position;
+      pr.to.x=ctp.x;pr.to.z=ctp.z;pr.to.y=1.32;
+    }
     pr.t+=dt; var k=pr.t/pr.T;
+    /* 先算目前位置：光合盾判定／紙團命中都在飛行中真的判定 */
+    var pk=clamp(k,0,1);
+    pr.m.position.set(
+      pr.from.x+(pr.to.x-pr.from.x)*pk,
+      pr.from.y+(pr.to.y-pr.from.y)*pk+Math.sin(pk*Math.PI)*(pr.arc||.9),
+      pr.from.z+(pr.to.z-pr.from.z)*pk);
+    if(k<1&&(pr.hostilePaper||(!pr.friendly&&pr.dmg>0&&!pr.bounced))){
+      var pc=playerCenter(),pf=playerFacing(),mp2=pr.m.position;
+      var pdx=mp2.x-pc.x,pdz=mp2.z-pc.z,pd=Math.hypot(pdx,pdz);
+      var facingDot=pd>.01?(pdx*pf.x+pdz*pf.z)/pd:1;
+      if(G.shieldOn&&pd<1.04&&Math.abs(mp2.y-pc.y)<1.15){
+        if(facingDot>-.18){blockProjectile(pr);continue;}
+        if(!pr.backWarn){pr.backWarn=true;
+          pop('紙團從背後來，盾擋不到！',pc.x,2.35,pc.z,'boo');}
+      }
+      if(pr.hostilePaper&&pd<.6&&Math.abs(mp2.y-pc.y)<.95){
+        scene.remove(pr.m);projs.splice(i,1);paperHitPlayer(pr);continue;
+      }
+    }
     if(k>=1){
       scene.remove(pr.m); projs.splice(i,1);
-      if(pr.atCamera){G.shake=Math.max(G.shake,.3);G.hurtV=Math.max(G.hurtV,.45);noise(.1,.25,1500);pop('紙團砸中你了！',0,2.2,-3,'boo');moodAdd(2);}
+      if(pr.bounced){
+        spawnDust(pr.to.x,.3,pr.to.z,6,1.0);groundRing(pr.to.x,pr.to.z,false,0x8fe07a);
+        noise(.08,.16,900);
+      }
+      else if(pr.friendlyCounter){
+        var cs=pr.counterTarget;
+        burst(pr.to.x,1.35,pr.to.z,0xf7efda,18,2.1,2.0,.04);
+        burst(pr.to.x,1.35,pr.to.z,0x8fe07a,10,1.7,1.7,.04);
+        sImpact(false);buzz(30);addCombo();
+        if(cs&&cs.state==='sit'){
+          cs.duckT=.9;reactStudent(cs,'counter',playerCenter().x,playerCenter().z,.8,true);
+          affAdd(cs,-1);moodAdd(-3);trustAdd(2);pointsAdd(6);
+          pop('反擊命中 '+cs.name+'！',pr.to.x,2.1,pr.to.z,'cheer');
+          setTimeout(function(){if(cs.state==='sit')
+            pop(pick(['好痛…','老師反擊好準','不敢丟了…']),
+              cs.ch.g.position.x,2.0,cs.ch.g.position.z,'boo');},450);
+        }else if(cs&&(cs.state==='stand'||cs.state==='meme')){
+          hitStudent(cs,2,playerCenter().x,playerCenter().z,false,1.15,{wid:'specimen',slow:.8});
+          pop('反擊命中 '+cs.name+'！',pr.to.x,2.1,pr.to.z,'cheer');
+          pointsAdd(6);
+        }else pop('反擊命中！',pr.to.x,2.1,pr.to.z,'cheer');
+      }
+      else if(pr.hostilePaper){paperHitPlayer(pr);}
+      else if(pr.specimenHit){
+        var sh=pr.specimenHit;
+        weaponFx('specimen',pr.to.x,1.2,pr.to.z,sh.crit,false);
+        sWeapon('specimen',sh.crit);buzz(sh.crit?[30,30,60]:36);addCombo();
+        var specHit=false;
+        students.slice().forEach(function(st){
+          if(st.state==='ko'||st.state==='gone'||st.state==='absent'||st.state==='away'||
+             st.state==='carried'||st.state==='zhouFly'||!st.ch.g.visible)return;
+          var spp=st.ch.g.position;
+          if((spp.x>40)!==(pr.to.x>40))return;
+          if(Math.hypot(spp.x-pr.to.x,spp.z-pr.to.z)<1.95){
+            specHit=true;
+            hitStudent(st,sh.dmg,pr.from.x,pr.from.z,sh.crit,.95,
+              {wid:'specimen',slow:2.2,vyMul:.72});
+          }});
+        if(boss&&BOSS.state!=='down'&&
+           Math.hypot(boss.g.position.x-pr.to.x,boss.g.position.z-pr.to.z)<2.15){
+          specHit=true;hitBoss(sh.bossDmg,sh.crit,{slow:2.0,heavy:sh.crit});}
+        if(accStudent&&ACC.state==='stand'&&
+           Math.hypot(accused.g.position.x-pr.to.x,accused.g.position.z-pr.to.z)<1.95){
+          specHit=true;hitAccused(sh.crit);}
+        pop(specHit?'標本瓶濺射緩速！':'標本瓶碎了',pr.to.x,2.05,pr.to.z,specHit?'cheer':'boo');
+        projSmashProps(pr.to.x,pr.to.z,pr.from.x,pr.from.z,4.4,'player');
+      }
+      else if(pr.atCamera){G.shake=Math.max(G.shake,.3);G.hurtV=Math.max(G.hurtV,.45);noise(.1,.25,1500);pop('紙團砸中你了！',0,2.2,-3,'boo');moodAdd(2);}
       else if(pr.friendly&&pr.ballChain){
         /* 籃球：砸中後彈向附近下一個人，最多連鎖 3 人 */
         var blk=(pr.target&&lockValid(pr.target))?pr.target:
@@ -7437,6 +9003,14 @@ function update(dt){
       spawnP('chalk',pr.m.position.x,pr.m.position.y,pr.m.position.z,
         rnd(-.3,.3),rnd(-.5,.1),rnd(-.3,.3),{grav:1.2,drag:2,life:.5,sc:.9,bounce:.1,
          colors:[0xffffff,0xe6eaee,0x9aa3ad]});
+    if(pr.specimenHit&&Math.random()<.8) /* 標本瓶綠色泡泡尾跡 */
+      spawnP('drop',pr.m.position.x,pr.m.position.y,pr.m.position.z,
+        rnd(-.3,.3),rnd(.1,.7),rnd(-.3,.3),{grav:-.8,drag:1.6,life:.55,sc:1.1,bounce:.1,
+         colors:[0x2fbf71,0xa9f0c5,0xffffff]});
+    if(pr.hostilePaper&&Math.random()<.55) /* 紙團飛行紙屑尾跡，好判斷時機 */
+      spawnP('paper',pr.m.position.x,pr.m.position.y,pr.m.position.z,
+        rnd(-.35,.35),rnd(-.5,.1),rnd(-.35,.35),{grav:2.2,drag:2,flutter:6,life:.5,
+         noLook:true,bounce:.05,colors:[0xffffff,0xf7efda]});
     if(pr.ballChain&&Math.random()<.85) /* 籃球飛行橘點尾跡 */
       spawnP('ball',pr.m.position.x,pr.m.position.y,pr.m.position.z,
         rnd(-.4,.4),rnd(-.6,.2),rnd(-.4,.4),{grav:3.5,drag:1.4,life:.42,sc:.8,bounce:.5,
